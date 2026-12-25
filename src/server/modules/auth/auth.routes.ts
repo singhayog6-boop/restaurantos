@@ -17,6 +17,7 @@ import {
 } from '../../middleware/auth';
 import { rateLimiter } from '../../middleware/rate-limiter';
 import { manualPaymentDetail } from '../payments/payments.routes';
+import { CONFIG } from '../../config';
 
 /**
  * The signed-in owner's latest manual-QR checkout order that still needs platform
@@ -61,16 +62,16 @@ authRouter.post('/local-desktop-session', (req, res) => {
   }
 
   const email = 'owner@local.restaurantos';
-  let user = db.findUserByEmail(email);
+  let user = db.findUserByEmail(email) as any;
   if (!user) {
     user = db.createUser({
       id: `usr_${crypto.randomBytes(8).toString('hex')}`,
       email,
       fullName: 'Restaurant Owner',
-      passwordHash: hashPassword(crypto.randomBytes(24).toString('hex')),
+      passwordHash: db.hashPassword(crypto.randomBytes(24).toString('hex')),
       isPlatformAdmin: false,
       createdAt: new Date().toISOString(),
-    } as any);
+    } as any) as any;
   }
 
   const existing = db.getMembershipsForUser(user.id).find((m) => m.tenantId);
@@ -98,13 +99,7 @@ authRouter.post('/local-desktop-session', (req, res) => {
   }
 
   const memberships = db.getMembershipsForUser(user.id);
-  const token = signAuthToken({
-    sub: user.id,
-    email: user.email,
-    tenantId: tenant.id,
-    role: membership.role,
-    isPlatformAdmin: Boolean(user.isPlatformAdmin),
-  });
+  const token = signAccessToken(user as any);
 
   res.json({
     success: true,
@@ -124,49 +119,6 @@ authRouter.post('/local-desktop-session', (req, res) => {
 const loginLimiter = rateLimiter({ windowMs: 15 * 60 * 1000, maxRequests: 20 });
 
 // Desktop/local mode: auto session for single-machine restaurant owner (no signup/login UI).
-authRouter.post('/desktop-session', (req, res) => {
-  const desktop = process.env.DESKTOP_MODE === '1' || process.env.APP_MODE === 'desktop' || process.env.LOCAL_DESKTOP === '1';
-  const host = String(req.hostname || req.ip || '');
-  const isLocal = host === 'localhost' || host === '127.0.0.1' || host === '::1' || host === '::ffff:127.0.0.1';
-  if (!desktop || !isLocal) {
-    throw new AppError(403, 'FORBIDDEN', 'Desktop session is only available in local desktop mode.');
-  }
-  const email = 'owner@local.restaurantos';
-  let user = db.findUserByEmail(email);
-  if (!user) {
-    user = db.createUser({
-      id: `usr_${crypto.randomBytes(8).toString('hex')}`,
-      email,
-      fullName: 'Restaurant Owner',
-      passwordHash: db.hashPassword(crypto.randomBytes(24).toString('hex')),
-      isPlatformAdmin: false,
-      createdAt: new Date().toISOString(),
-    } as any);
-  }
-  let membership = db.getMembershipsForUser(user.id).find((m) => (m as any).tenantId) as any;
-  if (!membership) {
-    const tenantId = `ten_${crypto.randomBytes(6).toString('hex')}`;
-    const baseSlug = 'my-restaurant';
-    const slug = db.findTenantBySlug(baseSlug) ? `my-restaurant-${Date.now().toString().slice(-4)}` : baseSlug;
-    const tenant = db.createTenant({
-      id: tenantId,
-      name: 'My Restaurant',
-      slug,
-      planId: 'starter',
-      subscriptionStatus: 'ACTIVE',
-      ownerId: user.id,
-      settings: { name: 'My Restaurant', slug, currency: 'INR', gstEnabled: true, serviceChargeEnabled: false, defaultTaxRatePercent: 5 },
-      createdAt: new Date().toISOString(),
-    } as any);
-    membership = { id: `mem_${crypto.randomBytes(6).toString('hex')}`, tenantId: tenant.id, userId: user.id, role: 'OWNER' as const };
-    db.addMembership(membership as any);
-  }
-  const tenant = db.findTenantById((membership as any).tenantId);
-  const token = signAccessToken({ sub: user.id, email: user.email, tenantId: tenant?.id || null as any, role: (membership as any).role || 'OWNER', isPlatformAdmin: false });
-  setAuthCookie(res, token);
-  res.json({ success: true, data: { token, user: { id: user.id, email: user.email, fullName: user.fullName, isPlatformAdmin: false }, memberships: [{ ...membership, tenant }], tenant } });
-});
-
 authRouter.post('/bootstrap-workspace', authenticate, requireAuth, (req: AuthenticatedRequest, res) => {
   const user = req.user!;
   const existing = db.getMembershipsForUser(user.id).find((m) => m.tenantId);

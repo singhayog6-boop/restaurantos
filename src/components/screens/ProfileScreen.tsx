@@ -253,8 +253,11 @@ export function ProfileScreen() {
               </div>
               <div className="mt-3 pt-2 border-t border-neutral-100">
                 <p className="text-[10px] text-neutral-400">
-                  Stored locally on this device. You can withdraw consent anytime from{' '}
-                  <a href="#/privacy" className="text-emerald-800 hover:underline">Privacy Policy</a>.
+                  <a href="#/terms" className="text-emerald-800 hover:underline">Terms</a>
+                  {' · '}
+                  <a href="#/privacy" className="text-emerald-800 hover:underline">Privacy Policy</a>
+                  {' · '}
+                  <a href="#/faq" className="text-emerald-800 hover:underline">FAQs</a>
                 </p>
               </div>
             </div>

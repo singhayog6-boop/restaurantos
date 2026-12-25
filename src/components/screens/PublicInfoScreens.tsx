@@ -115,8 +115,12 @@ const FAQ_ITEMS: Array<{ q: string; a: string }> = [
     a: 'Yes. Each restaurant gets its own workspace with separate menus, tables, orders and analytics. Switch between them from the account menu - your data never mixes.',
   },
   {
-    q: 'What happens when my plan expires?',
-    a: 'Your data is preserved. You can view everything in read-only mode and re-subscribe from the Subscription page whenever you are ready - nothing is deleted.',
+    q: 'Is RestaurantOS free?',
+    a: 'Yes. RestaurantOS is free and open-source. You can self-host it on your own PC/server and use the core features without a paid subscription.',
+  },
+  {
+    q: 'QR menu customers ke liye kaise kaam karega?',
+    a: 'QR menu link tabhi customers ke phone par khulega jab RestaurantOS kisi reachable server par chal raha ho. Local desktop app same Wi-Fi/LAN par kaam kar sakta hai, lekin internet par customers ke liye aapko isse apne server/domain par deploy karna hoga (ya public URL expose karna hoga).',
   },
   {
     q: 'How do I customize how my customer menu looks?',
@@ -191,7 +195,7 @@ export function AboutScreen() {
         </p>
         <section className="border-y border-neutral-200 py-4">
           <h2 className="text-sm font-bold text-neutral-900">What the current application supports</h2>
-          <p className="mt-2">Restaurant workspaces are separated by server-side membership. Reports use recorded orders. Setup time depends on menu size, payment review and the operator's configuration.</p>
+          <p className="mt-2">Restaurant workspaces are separated by server-side membership. Reports use recorded orders. Setup time depends on menu size and the operator's configuration.</p>
         </section>
         <p>
           Whether you run a single counter-service cafÃ© or a multi-outlet group, the goal stays
@@ -201,10 +205,10 @@ export function AboutScreen() {
           {platformConfig.headline || 'RestaurantOS for restaurant service and operations.'}
         </p>
         <button
-          onClick={() => setCurrentScreen('pricing')}
+          onClick={() => setCurrentScreen('auth')}
           className="mt-2 px-5 py-2.5 text-sm font-medium text-white bg-emerald-800 hover:bg-emerald-900 rounded-lg cursor-pointer inline-flex items-center gap-2"
         >
-          See plans <ArrowRight className="w-4 h-4" />
+          Get started free <ArrowRight className="w-4 h-4" />
         </button>
       </div>
     </InfoShell>
@@ -248,10 +252,10 @@ export function FeaturesScreen() {
         </div>
         <div className="flex flex-wrap gap-3 pt-2">
           <button
-            onClick={() => setCurrentScreen('pricing')}
+            onClick={() => setCurrentScreen('auth')}
             className="px-5 py-2.5 text-sm font-medium text-white bg-emerald-800 hover:bg-emerald-900 rounded-lg cursor-pointer inline-flex items-center gap-2"
           >
-            See plans <ArrowRight className="w-4 h-4" />
+            Get started free <ArrowRight className="w-4 h-4" />
           </button>
           <button
             onClick={() => setCurrentScreen('auth')}

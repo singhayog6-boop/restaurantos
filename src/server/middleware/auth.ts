@@ -238,7 +238,13 @@ export function enforceSubscriptionActive(req: AuthenticatedRequest, _res: Respo
   }
   const sub = db.subscriptions.get(tenantId);
   if (!sub) {
-    throw new AppError(403, 'FORBIDDEN', 'No active subscription found for this workspace.');
+    // Free/open-source mode: workspaces can run without a paid subscription record.
+    const tenant = db.findTenantById(tenantId);
+    if (tenant && (tenant as any).subscriptionStatus && ['SUSPENDED', 'EXPIRED', 'CANCELLED'].includes((tenant as any).subscriptionStatus)) {
+      throw new AppError(403, 'FORBIDDEN', `Workspace is not active (${(tenant as any).subscriptionStatus}).`);
+    }
+    next();
+    return;
   }
   const blocked = ['SUSPENDED', 'EXPIRED', 'CANCELLED'];
   if (blocked.includes(sub.status)) {
