@@ -1,0 +1,9 @@
+# RestaurantOS — allow all crawlers
+User-agent: *
+Allow: /
+Disallow: /api/
+
+# Authenticated app areas should not be indexed
+Disallow: /*#/auth
+Disallow: /*#/admin
+Disallow: /*#/overview

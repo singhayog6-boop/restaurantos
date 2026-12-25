@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>RestaurantOS — Owner Manual</title>
+<meta name="description" content="Complete reference manual for RestaurantOS: dashboard, menu, POS, kitchen display, QR ordering, orders, inventory, staff, reports, billing and the super-admin console." />
+<base href="/docs/" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="doc-header">
+  <div class="wrap">
+    <p class="kicker">RestaurantOS · Owner Manual</p>
+    <h1>The complete owner manual</h1>
+    <p class="lede">Every screen, setting and button in RestaurantOS — explained. Written for restaurant owners and their staff; no technical knowledge required.</p>
+    <div class="meta">
+      <span class="pill">Version 5.9 · November 2026</span>
+      <span class="pill neutral">20 sections</span>
+      <span class="pill neutral">Companion: <a href="guide.html" style="color:inherit">Visual E-Guide</a></span>
+      <a class="pill amber" href="pdf/RestaurantOS-Owner-Manual.pdf">↓ Download PDF</a>
+    </div>
+  </div>
+</header>
+
+<nav class="subnav no-print">
+  <div class="wrap">
+    <a href="#start">1. Getting started</a>
+    <a href="#dashboard">2. Dashboard</a>
+    <a href="#pos">3. POS</a>
+    <a href="#kds">4. Kitchen</a>
+    <a href="#qr">5. QR &amp; guest menu</a>
+    <a href="#orders">6. Orders</a>
+    <a href="#branding">7. Branding</a>
+    <a href="#inventory">8. Inventory</a>
+    <a href="#staff">9. Staff</a>
+    <a href="#reports">10. Reports</a>
+    <a href="#messages">11. Messages</a>
+    <a href="#stores">12. Stores &amp; outlets</a>
+    <a href="#billing">13. Billing</a>
+    <a href="#profile">14. Profile</a>
+    <a href="#public">15. Public pages</a>
+    <a href="#superadmin">16. Super admin</a>
+    <a href="#roles">17. Roles</a>
+    <a href="#data">18. Data &amp; backups</a>
+    <a href="#security">19. Security</a>
+    <a href="#support">20. Support</a>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+
+<!-- ============ 1 ============ -->
+<section id="start">
+  <h2><span class="num">1</span> Getting started</h2>
+  <p class="section-intro">Accounts, sign-in and the first five minutes.</p>
+
+  <h3>Creating an account</h3>
+  <ol>
+    <li>Open <b>https://restrauntos.shop</b> and press <b>Sign up / Sign in</b>.</li>
+    <li>Enter your name, email and a password (minimum 8 characters with a number).</li>
+    <li>Your account is created and the <b>Setup Wizard</b> opens automatically.</li>
+  </ol>
+
+  <h3>The setup wizard (4 steps)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Step</th><th>What you configure</th><th>Why it matters</th></tr></thead>
+      <tbody>
+        <tr><td><b>1. Tax &amp; Currencies</b></td><td>Currency, tax rate, GSTIN, invoice prefix</td><td>Every bill and report uses these numbers</td></tr>
+        <tr><td><b>2. Floor &amp; Tables</b></td><td>Add tables with numbers, seating capacity and section</td><td>QR codes are generated per table</td></tr>
+        <tr><td><b>3. Menu Catalog</b></td><td>Categories and items with price, image, description</td><td>This is what guests see after scanning</td></tr>
+        <tr><td><b>4. QR Launch</b></td><td>Preview and download your table QR codes</td><td>Go live — guests can order immediately</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout"><strong>You cannot get stuck.</strong> Every wizard step can be skipped and revisited later from the dashboard. Nothing is deleted if you skip it.</div>
+
+  <h3>Choosing a plan and paying</h3>
+  <ul>
+    <li><b>Gateway payment</b> — card/UPI through the payment gateway; provisioning starts the moment it succeeds.</li>
+    <li><b>QR / UPI transfer</b> — you transfer manually and submit the <b>UTR (transaction reference)</b>. The platform admin verifies it and your workspace is activated. The review window is <b>24 hours</b>; you can track the status live in <b>Subscription &amp; Billing</b>.</li>
+  </ul>
+  <div class="callout warn"><strong>Reference privacy:</strong> your submitted UTR is stored masked (for example <code>****B840</code>) everywhere except the platform admin's reconciliation screen. It is never shown in full to any other restaurant owner.</div>
+
+  <h3>Signing back in</h3>
+  <p>Use <b>Sign in</b> with your email and password. Sessions are restored automatically; if a session expires you'll see a friendly retry screen instead of a dead page.</p>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="dashboard">
+  <h2><span class="num">2</span> Dashboard (Service Overview)</h2>
+  <p class="section-intro">The home screen after login. Top bar → <b>Dashboard</b>. Nine numbered tabs plus two shortcut buttons.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Tab</th><th>What it shows / does</th></tr></thead>
+      <tbody>
+        <tr><td><b>1. Service Overview</b></td><td>Live KPI strip: today's sales, order count, average ticket, table status, plus quick-launch buttons for the guest view, POS and Kitchen.</td></tr>
+        <tr><td><b>2. Visual Analytics &amp; BI</b></td><td>Charts for revenue trend, best-selling items, category mix and peak hours. Filter by date range.</td></tr>
+        <tr><td><b>3. Orders, Search &amp; Refunds</b></td><td>Full order list with search (order number, customer, table, amount), status filters, order detail, refunds and receipt reprint.</td></tr>
+        <tr><td><b>4. Menu Catalog</b></td><td>Add / edit / delete categories and items: name, price, description, image, veg/non-veg flag, availability toggle, and item-level search. Item count is shown on the tab.</td></tr>
+        <tr><td><b>5. Customer Page &amp; Branding</b></td><td>Your public storefront: restaurant name, tagline, banner, logo, brand colour, theme style, announcement bar, opening hours, social links, contact and tax details. <b>Never pre-filled with demo data</b> — it starts exactly as you set it.</td></tr>
+        <tr><td><b>6. Inventory</b></td><td>Stock items with units and thresholds, low-stock highlights, and consumption tracking against sales.</td></tr>
+        <tr><td><b>7. Staff &amp; RBAC</b></td><td>Invite team members and assign roles: Manager, Cashier, Kitchen Staff, Inventory Manager. Each role only sees the screens it needs.</td></tr>
+        <tr><td><b>8. Tax &amp; Ledger BI</b></td><td>Tax summary, revenue ledger, and CSV export for your accountant (columns include order number, time, source, items, totals, tax, payment method, status).</td></tr>
+        <tr><td><b>9. Guest Messages</b></td><td>Inbox of guest messages and reviews with open/new counts, mark-as-handled, and reply history.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Shortcut buttons</h3>
+  <ul>
+    <li><b>QR Codes</b> — jumps to the table QR generator.</li>
+    <li><b>Find Order</b> — open the order-lookup tool by receipt token.</li>
+  </ul>
+
+  <h3>Restaurant data management (owner only)</h3>
+  <div class="callout danger"><strong>Destructive — type to confirm.</strong> Clears this restaurant's operational data (orders, menu, tables, inventory) after typing <code>CLEAR your-slug</code>. A backup file is created first, and <b>billing history, subscription, users and branding are preserved</b>. It cannot touch any other restaurant.</div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="pos">
+  <h2><span class="num">3</span> POS (Point of Sale)</h2>
+  <p class="section-intro">Top bar → <b>POS</b>. The counter terminal for dine-in, takeaway and staff-entered orders.</p>
+
+  <div class="grid grid-2">
+    <div class="card">
+      <span class="tag">Taking an order</span>
+      <div class="feature-list">
+        <div class="feature"><span class="mark">1</span><div><b>Category rail</b> — switch categories; item count mirrors your menu catalog.</div></div>
+        <div class="feature"><span class="mark">2</span><div><b>Item tiles</b> — tap to add one unit, tap the <b>+</b> on the cart line to increase. Prices update live.</div></div>
+        <div class="feature"><span class="mark">3</span><div><b>Table selector</b> — attach the order to a table or mark it takeaway.</div></div>
+        <div class="feature"><span class="mark">4</span><div><b>Cart</b> — line items, quantities, discount, tax, grand total.</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <span class="tag">Settling an order</span>
+      <div class="feature-list">
+        <div class="feature"><span class="mark">✓</span><div><b>Send to Kitchen (KOT)</b> — order status becomes <code>PLACED</code> and the ticket appears on the Kitchen display instantly.</div></div>
+        <div class="feature"><span class="mark">✓</span><div><b>Payment methods</b> — Cash, UPI QR, Card. UPI can carry a reference number; cash can be marked "no money taken" for tab settlement.</div></div>
+        <div class="feature"><span class="mark">✓</span><div><b>Settle</b> — status becomes <code>PAID</code>, the bill prints, and the sale enters today's analytics and the tax ledger.</div></div>
+        <div class="feature"><span class="mark">✓</span><div><b>Live link to Kitchen</b> — a badge in POS shows the kitchen state of each open order.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout"><strong>Same order, two views.</strong> A guest's QR order and a counter order land in the same POS list and the same Kitchen queue — no double entry, no separate "online" spreadsheet.</div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="kds">
+  <h2><span class="num">4</span> Kitchen Display (KDS)</h2>
+  <p class="section-intro">Top bar → <b>Kitchen</b>. A dedicated screen for the kitchen team — no payment info, no refunds, just tickets.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Status</th><th>Means</th><th>Kitchen action</th></tr></thead>
+      <tbody>
+        <tr><td><code>PLACED</code></td><td>Ticket received from POS or guest QR</td><td><b>Start cooking</b> → moves to PREPARING</td></tr>
+        <tr><td><code>PREPARING</code></td><td>Cooking in progress</td><td><b>Mark ready</b> → moves to READY for pickup / serving</td></tr>
+        <tr><td><code>READY</code></td><td>Dish ready</td><td>Staff serves; settlement happens in POS</td></tr>
+        <tr><td><code>CANCELLED</code></td><td>Cancelled with a reason</td><td>Ticket is archived out of the active board</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <ul>
+    <li>Tickets show table, order number, elapsed time and line items with quantities.</li>
+    <li><b>Cancel</b> requires an explicit confirmation step so tickets can't be dismissed by an accidental tap.</li>
+    <li>The board auto-refreshes; there is no manual "refresh kitchen" button to forget.</li>
+  </ul>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="qr">
+  <h2><span class="num">5</span> QR codes &amp; the guest menu</h2>
+  <p class="section-intro">Dashboard → <b>QR Codes</b>. This is how guests become orders.</p>
+
+  <h3>Generating codes</h3>
+  <ol>
+    <li>Open <b>QR Codes</b> — every table you created is listed with its own code.</li>
+    <li>Download each code as an image (or print a sheet of all tables).</li>
+    <li>Place it on the table. Scanning opens <code>/m/&lt;your-slug&gt;</code> — your restaurant only.</li>
+  </ol>
+
+  <h3>What the guest sees</h3>
+  <div class="feature-list">
+    <div class="feature"><span class="mark">✓</span><div><b>Your content only.</b> A scan shows your menu, your banner, your theme. Another restaurant's data can never appear on your QR page.</div></div>
+    <div class="feature"><span class="mark">✓</span><div><b>Mobile-first layout.</b> On a phone it fills the screen; on a PC it stays in a tidy phone-width column (390–430px) so it never stretches into an awkward desktop layout.</div></div>
+    <div class="feature"><span class="mark">✓</span><div><b>Add, not Choose.</b> Every dish has an <b>Add / Add +</b> button under its picture. Tapping it adds instantly; tapping again opens <b>customize in place</b> (quantity, notes, variants) without leaving the menu.</div></div>
+    <div class="feature"><span class="mark">✓</span><div><b>Cart &amp; checkout.</b> Guests review items, add a coupon if you run one, and place the order — it reaches POS and Kitchen immediately with the table number attached.</div></div>
+    <div class="feature"><span class="mark">✓</span><div><b>Reviews.</b> To leave a rating a guest must provide a <b>name first</b>, then stars, then a comment. Published reviews scroll as an <b>animated marquee</b> on your page.</div></div>
+    <div class="feature"><span class="mark">✓</span><div><b>Order status.</b> After ordering, the guest can track the order with the receipt token.</div></div>
+  </div>
+
+  <div class="callout"><strong>Guests never sign up.</strong> No account, no password, no email — scanning and ordering works anonymously, and guests only see public menu data for that one restaurant.</div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="orders">
+  <h2><span class="num">6</span> Orders, search &amp; refunds</h2>
+  <p class="section-intro">Dashboard → tab <b>3</b>, or the <b>Find Order</b> shortcut.</p>
+
+  <ul>
+    <li><b>Search</b> by order number, customer name, table or amount — results return newest first.</li>
+    <li><b>Filter</b> by status (<code>PLACED</code>, <code>PREPARING</code>, <code>READY</code>, <code>PAID</code>, <code>CANCELLED</code>), payment method and date range.</li>
+    <li><b>Order detail</b> shows the item lines, tax breakdown, payment method, payment reference (masked), timeline and who did what.</li>
+    <li><b>Refunds</b> are recorded with a reason and appear in the ledger — they are never silently deleted.</li>
+    <li><b>Find Order (public)</b> lets a guest look up their order by receipt token without logging in.</li>
+  </ul>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="branding">
+  <h2><span class="num">7</span> Customer Page &amp; Branding</h2>
+  <p class="section-intro">Dashboard → tab <b>5</b>. Everything a guest sees, in one place.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Field</th><th>Effect</th></tr></thead>
+      <tbody>
+        <tr><td>Restaurant name &amp; slug</td><td>Header of the guest page and the QR link (<code>/m/your-slug</code>)</td></tr>
+        <tr><td>Tagline &amp; announcement</td><td>Sub-heading and an optional scrolling announcement bar</td></tr>
+        <tr><td>Banner &amp; logo</td><td>Hero image and brand mark. Accepts an <code>https://</code> link, a bundled library path, or a file you upload (max 4MB).</td></tr>
+        <tr><td>Brand colour &amp; theme style</td><td>Accent colour and visual theme (amber, emerald, rose…). Invalid themes are rejected.</td></tr>
+        <tr><td>Opening hours &amp; contact</td><td>Shown in the page footer</td></tr>
+        <tr><td>Social links</td><td>Instagram, Google Maps, Zomato etc. — must be full <code>https://</code> URLs</td></tr>
+        <tr><td>Tax details (GSTIN)</td><td>Appears on invoices and the tax report</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout"><strong>No demo content, ever.</strong> This form starts empty — only what you type appears on your public page. Preview is live before you publish.</div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="inventory">
+  <h2><span class="num">8</span> Inventory</h2>
+  <p class="section-intro">Dashboard → tab <b>6</b>.</p>
+  <ul>
+    <li>Create stock items with <b>unit</b> (kg, ltr, pcs) and a <b>reorder threshold</b>.</li>
+    <li>Items below threshold are highlighted as <b>low stock</b>.</li>
+    <li>Usage is tracked against sales so the board reflects what actually left the kitchen.</li>
+    <li>Inventory is scoped to your restaurant — quantities never mix with another outlet.</li>
+  </ul>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="staff">
+  <h2><span class="num">9</span> Staff &amp; permissions</h2>
+  <p class="section-intro">Dashboard → tab <b>7</b>. Invite by email, assign a role, remove access any time.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Role</th><th>Can do</th><th>Cannot do</th></tr></thead>
+      <tbody>
+        <tr><td><b>Owner</b></td><td>Everything in the restaurant, billing, data reset, staff management</td><td>Platform-wide admin functions</td></tr>
+        <tr><td><b>Manager</b></td><td>Orders, menu, inventory, staff view, reports</td><td>Billing, deleting the workspace, changing owner</td></tr>
+        <tr><td><b>Cashier</b></td><td>POS, orders, order lookup, settle bills</td><td>Menu edits, reports, staff</td></tr>
+        <tr><td><b>Kitchen Staff</b></td><td>Kitchen display, advance order status</td><td>Payments, menu, reports</td></tr>
+        <tr><td><b>Inventory Manager</b></td><td>Inventory module</td><td>Payments, staff, settings</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Server-side checks enforce every row above — the buttons you can't see are also requests the server refuses (verified by the authorisation test suite).</p>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="reports">
+  <h2><span class="num">10</span> Tax &amp; Ledger reports</h2>
+  <p class="section-intro">Dashboard → tab <b>8</b>.</p>
+  <ul>
+    <li><b>Tax summary</b> — tax collected per period, based on your configured rate and GSTIN.</li>
+    <li><b>Revenue ledger</b> — every order with gross, discount, tax, net and payment method.</li>
+    <li><b>CSV export</b> — full column set: order number, created time, source, order type, table, customer, items, subtotal, discount, tax, total, coupon, payment status, payment method, order status, refund reason.</li>
+    <li><b>Visual Analytics</b> (tab 2) covers charts; this tab covers the numbers your CA will ask for.</li>
+  </ul>
+</section>
+
+<!-- ============ 11 ============ -->
+<section id="messages">
+  <h2><span class="num">11</span> Guest messages &amp; reviews</h2>
+  <p class="section-intro">Dashboard → tab <b>9</b> (badge shows how many are new).</p>
+  <ul>
+    <li>Every guest message and review lands here with its status (<code>open</code> / handled).</li>
+    <li>Reviews published on the guest page carry the guest's <b>display name, star rating and comment</b> — a name is mandatory, which keeps anonymous trolling out.</li>
+    <li>Resolved items leave the "New" count so the inbox reflects real work.</li>
+  </ul>
+</section>
+
+<!-- ============ 12 ============ -->
+<section id="stores">
+  <h2><span class="num">12</span> Stores &amp; outlets</h2>
+  <p class="section-intro">Top bar → account avatar → <b>Stores &amp; Outlets</b>. One subscription, many physical locations.</p>
+  <div class="callout"><strong>Store vs outlet — the difference.</strong> A <b>store</b> is your restaurant brand (it owns the subscription and plan). An <b>outlet</b> is a physical location under that brand. All outlets under one store share <b>one subscription</b> — you do not pay per outlet.</div>
+
+  <h3>What an outlet does</h3>
+  <p>Think of it like this: your brand <b>"Dimsum Box"</b> runs two locations — <b>Ambikapur Main Road</b> and <b>Mall Road</b>. Each is an outlet.</p>
+  <ul>
+    <li><b>Separate tables and QR codes.</b> Each outlet gets its own table numbers (T1, T2…) and table QR codes. A scan at Ambikapur opens only Ambikapur's menu.</li>
+    <li><b>Separate orders and kitchen tickets.</b> An order placed at Mall Road lands on Mall Road's kitchen screen and POS — it never mixes with Ambikapur's tickets.</li>
+    <li><b>Separate reports.</b> Sales, tax and inventory are tracked per outlet. You can view one outlet's numbers or a consolidated report for the whole brand.</li>
+    <li><b>Separate staff access.</b> You can assign a staff member to a specific outlet so they only see that location's screens.</li>
+  </ul>
+
+  <h3>What your plan allows</h3>
+  <table class="table-wrap">
+    <thead><tr><th>Plan</th><th>Outlets allowed</th><th>Best for</th></tr></thead>
+    <tbody>
+      <tr><td><b>Starter</b></td><td>1 outlet</td><td>A single counter — dhaba, chai stall, five-table cafe</td></tr>
+      <tr><td><b>Growth</b></td><td>2 outlets</td><td>Two branches of the same restaurant</td></tr>
+      <tr><td><b>Professional</b></td><td>5 outlets</td><td>A small chain or franchise</td></tr>
+    </tbody>
+  </table>
+  <p>The checkout screen shows your plan's outlet limit before you pay. If you need more outlets than your plan allows, upgrade first — the extra outlet creation will be blocked otherwise.</p>
+
+  <h3>Managing outlets</h3>
+  <ul>
+    <li><b>Add outlet</b> — give it a name, address and phone (e.g. "Dimsum Box · Mall Road"). A new outlet starts with no tables; add tables from <b>QR Codes</b>.</li>
+    <li><b>Edit outlet</b> — tap the <b>pencil</b> icon next to any outlet to change its name, address or phone.</li>
+    <li><b>Remove outlet</b> — tap the <b>trash</b> icon. You must keep at least one outlet, so the last one cannot be deleted. Deleting an outlet removes its tables and QR codes; orders stay in the ledger for accounting.</li>
+    <li><b>Store switcher</b> — only if you own <b>multiple stores</b> (separate subscriptions). It swaps the active restaurant so dashboard, menu, orders and reports reload for that store. Switching is between stores, not between outlets of the same store.</li>
+  </ul>
+
+  <div class="callout"><strong>Example workflow.</strong> You run Dimsum Box on Starter (1 outlet). Business grows, you open Mall Road. Upgrade to Growth (2 outlets), add "Mall Road" as a new outlet, print its table QR codes, and both locations run on the same ₹1,499/month subscription — Ambikapur's kitchen never sees Mall Road's tickets, and vice versa.</div>
+</section>
+
+<!-- ============ 13 ============ -->
+<section id="billing">
+  <h2><span class="num">13</span> Subscription &amp; Billing</h2>
+  <p class="section-intro">Top bar → avatar → <b>Subscription &amp; Billing</b>.</p>
+  <div class="feature-list">
+    <div class="feature"><span class="mark">1</span><div><b>Current plan</b> — name, billing interval (monthly/yearly), status and renewal date.</div></div>
+    <div class="feature"><span class="mark">2</span><div><b>Change plan</b> — pick another plan; the price difference and tax are shown before you confirm.</div></div>
+    <div class="feature"><span class="mark">3</span><div><b>Pay by QR/UPI</b> — the page shows the amount and the platform UPI details; you transfer, then submit the <b>UTR reference</b>. Status becomes <code>PENDING_REVIEW</code> with a live countdown to the 24-hour review window.</div></div>
+    <div class="feature"><span class="mark">4</span><div><b>Live status</b> — submitted → approved → workspace activated, or rejected with the admin's note (you can resubmit after a rejection).</div></div>
+    <div class="feature"><span class="mark">5</span><div><b>Invoice history</b> — past invoices and payment records for your accounts.</div></div>
+  </div>
+  <div class="callout"><strong>Payment references stay private.</strong> Your UTR is shown masked (<code>****B840</code>) on every owner screen. Only the platform's reconciliation view, restricted to super admins, holds it in full.</div>
+</section>
+
+<!-- ============ 14 ============ -->
+<section id="profile">
+  <h2><span class="num">14</span> Profile &amp; account</h2>
+  <p class="section-intro">Top bar → avatar → <b>Profile</b>.</p>
+  <ul>
+    <li>Update your display name and contact details.</li>
+    <li>Change your password (current password required).</li>
+    <li>See which restaurants you belong to and your role in each.</li>
+    <li><b>Sign out</b> ends the session on this device; sessions expire on their own after a period of inactivity.</li>
+  </ul>
+</section>
+
+<!-- ============ 15 ============ -->
+<section id="public">
+  <h2><span class="num">15</span> Public pages (no login)</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Page</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td><b>Overview</b> (<code>/</code>)</td><td>Marketing home: what the platform does and how to start</td></tr>
+        <tr><td><b>Pricing</b></td><td>Plan comparison with monthly/yearly toggle</td></tr>
+        <tr><td><b>FAQ</b></td><td>Common questions about QR ordering, payments and plans</td></tr>
+        <tr><td><b>About / Features</b></td><td>Who we are and the feature list</td></tr>
+        <tr><td><b>Terms &amp; Privacy</b></td><td>Legal pages</td></tr>
+        <tr><td><b>Track my order</b></td><td>Guest enters a receipt token to see order status</td></tr>
+        <tr><td><b>Guest menu</b> (<code>/m/slug</code>)</td><td>The QR ordering page for one restaurant</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ 16 ============ -->
+<section id="superadmin">
+  <h2><span class="num">16</span> Super-admin console (platform operator)</h2>
+  <p class="section-intro">Accessed at <code>/platform/</code> with a platform-admin account. 21 tabs; every tab loads its own data the moment you open it.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Group</th><th>Tabs</th></tr></thead>
+      <tbody>
+        <tr><td><b>Operations</b></td><td>Platform health · Analytics · Provisioning queue · Manual QR payments · Tenant directory</td></tr>
+        <tr><td><b>Money</b></td><td>Revenue · Billing recon · Plans &amp; pricing</td></tr>
+        <tr><td><b>Quality</b></td><td>Tenant health · Usage analytics · Health probes · Audit trail</td></tr>
+        <tr><td><b>Growth &amp; care</b></td><td>Feature flags · Support tickets · Changelog · Inbox &amp; reviews · Website CMS</td></tr>
+        <tr><td><b>Control</b></td><td>Backups · Rate limits · Impersonate · Domains · Data &amp; recovery</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul>
+    <li><b>Manual QR payments</b> — approve or reject a customer's UTR, with the full reference visible only here; audit entries store it masked.</li>
+    <li><b>Impersonate</b> — open a restaurant's workspace for support, always recorded in the audit trail.</li>
+    <li><b>Backups</b> — create, list and restore point-in-time backups.</li>
+    <li><b>Health probes</b> — live pass/fail checks of every core endpoint.</li>
+    <li><b>Feature flags</b> — switch features on/off per plan or platform-wide.</li>
+  </ul>
+</section>
+
+<!-- ============ 17 ============ -->
+<section id="roles">
+  <h2><span class="num">17</span> Roles at a glance</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Level</th><th>Who</th><th>Scope</th></tr></thead>
+      <tbody>
+        <tr><td><b>Platform admin</b></td><td>RestaurantOS operator</td><td>All restaurants, billing reconciliation, platform settings — read/write across the platform, always audited</td></tr>
+        <tr><td><b>Owner</b></td><td>Restaurant owner</td><td>Exactly one restaurant (or several they own, switched explicitly)</td></tr>
+        <tr><td><b>Staff</b></td><td>Manager / Cashier / Kitchen / Inventory</td><td>Their restaurant only, restricted screens per role</td></tr>
+        <tr><td><b>Guest</b></td><td>Scanning the QR</td><td>Public menu of that one restaurant and placing an order — nothing else</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ 18 ============ -->
+<section id="data">
+  <h2><span class="num">18</span> Data, backups &amp; recovery</h2>
+  <ul>
+    <li><b>Automatic persistence</b> — every write is flushed to disk; a failed write keeps the change dirty and retries rather than losing it (covered by the persistence test suite).</li>
+    <li><b>Manual backups</b> — the platform admin can snapshot the database at any time; a backup is also taken before any operational reset.</li>
+    <li><b>Restart recovery</b> — after a restart, interrupted jobs are reclaimed, no duplicate restaurants are created, and subscriptions stay one-to-one with their workspace.</li>
+    <li><b>Export</b> — CSV export of orders/ledger means your data is never locked in.</li>
+    <li><b>Operational reset</b> — owner-only, type-to-confirm, billing retained, backup first (see section 2).</li>
+  </ul>
+</section>
+
+<!-- ============ 19 ============ -->
+<section id="security">
+  <h2><span class="num">19</span> Security &amp; privacy</h2>
+  <div class="grid grid-2">
+    <div class="card">
+      <span class="tag">Isolation</span>
+      <h4>Cross-restaurant access is impossible</h4>
+      <div class="feature-list">
+        <div class="feature"><span class="mark">✓</span><div>Every restaurant-scoped request is authorised against your session — faking an ID or link returns <b>401/403</b>, never data.</div></div>
+        <div class="feature"><span class="mark">✓</span><div>A platform admin token <b>cannot</b> read a restaurant workspace through owner endpoints.</div></div>
+        <div class="feature"><span class="mark">✓</span><div>An unknown restaurant slug returns <b>404</b> with no leakage.</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <span class="tag">Errors</span>
+      <h4>Failures look like maintenance, not fraud</h4>
+      <div class="feature-list">
+        <div class="feature"><span class="mark">✓</span><div>Unexpected server errors return a calm <b>maintenance message</b> plus an <b>incident ID</b> (<code>srv-…</code> / <code>ui-…</code>).</div></div>
+        <div class="feature"><span class="mark">✓</span><div>Stack traces, file paths, SQL text and personal data are logged server-side only — <b>never</b> sent to the browser.</div></div>
+        <div class="feature"><span class="mark">✓</span><div>Frontend crashes hit an error boundary that shows a generic recovery screen with an incident ID to quote to support.</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <span class="tag">Transport</span>
+      <h4>Hardened headers</h4>
+      <p style="font-size:14.5px;color:var(--ink-2)">HSTS, Content-Security-Policy, <code>X-Content-Type-Options: nosniff</code>, <code>X-Frame-Options</code>, no <code>X-Powered-By</code>. Missing assets return a real 404 instead of an HTML page pretending to be a script.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Privacy</span>
+      <h4>Personal data minimisation</h4>
+      <p style="font-size:14.5px;color:var(--ink-2)">Payment references masked to the last four characters outside reconciliation. Passwords stored hashed. Audit entries store masked references. Guest ordering needs no personal details at all.</p>
+    </div>
+  </div>
+  <div class="callout"><strong>Verified, not promised.</strong> These guarantees are checked by automated security probes against the live production site before every release — 24/24 checks passing on the current build.</div>
+</section>
+
+<!-- ============ 20 ============ -->
+<section id="support">
+  <h2><span class="num">20</span> Troubleshooting &amp; support</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Symptom</th><th>What it means</th><th>What to do</th></tr></thead>
+      <tbody>
+        <tr><td>"We are carrying out scheduled maintenance… please try again in a moment" with an incident ID</td><td>A server-side fault was caught and handled safely — no data was exposed</td><td>Wait a moment and retry. Keep the incident ID and share it with support if it repeats.</td></tr>
+        <tr><td>"This screen could not load" with an incident ID</td><td>A UI crash was contained by the error boundary</td><td>Reload the page. Quote the <code>ui-…</code> ID to support.</td></tr>
+        <tr><td>Guest says the QR opens the wrong page</td><td>They scanned a printed code from another table/restaurant</td><td>Re-download codes from <b>QR Codes</b> and check the link ends in your slug.</td></tr>
+        <tr><td>Payment submitted but workspace not active</td><td>Manual UTR still inside the 24-hour review window</td><td>Track it in <b>Subscription &amp; Billing</b>; contact support with the order ID if the window passed.</td></tr>
+        <tr><td>Kitchen not showing new tickets</td><td>The kitchen screen is on a stale page</td><td>Reload the Kitchen display; tickets arrive automatically after that.</td></tr>
+        <tr><td>Staff can't open a screen</td><td>Role restriction working as designed</td><td>Owner: re-check the role in <b>Staff &amp; RBAC</b>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Getting help</h3>
+  <ul>
+    <li>Keep the <b>incident ID</b> from any error screen — it pinpoints the event in the server log without exposing any personal data.</li>
+    <li>Support tickets raised by owners appear in the platform's <b>Support Tickets</b> queue with priority and status.</li>
+    <li>Documentation: <a href="index.html">Documentation Centre</a> · <a href="guide.html">Visual E-Guide</a> · <a href="advert.html">Product Overview</a></li>
+  </ul>
+</section>
+
+</div>
+</main>
+
+<footer class="doc-footer">
+  <div class="wrap">
+    <span>© 2026 RestaurantOS · Owner Manual v5.9</span>
+    <span><a href="index.html">Documentation Centre</a> · <a href="guide.html">E-Guide</a> · <a href="advert.html">Overview</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

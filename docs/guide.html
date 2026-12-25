@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>RestaurantOS — Visual E-Guide</title>
+<meta name="description" content="Step-by-step visual guide to RestaurantOS with real flow diagrams: setup, QR ordering, POS to kitchen, payments, reporting and the security model." />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="doc-header">
+  <div class="wrap">
+    <p class="kicker">RestaurantOS · Visual E-Guide</p>
+    <h1>Learn RestaurantOS, one diagram at a time</h1>
+    <p class="lede">Six walkthroughs, six real flow diagrams. Each one shows exactly what happens on screen and what happens behind it — so you always know where your data is going.</p>
+    <div class="meta">
+      <span class="pill">Version 5.9 · November 2026</span>
+      <span class="pill neutral">6 diagrams</span>
+      <span class="pill neutral">Companion: <a href="manual.html" style="color:inherit">Owner Manual</a></span>
+      <a class="pill amber" href="pdf/RestaurantOS-Visual-E-Guide.pdf">↓ Download PDF</a>
+    </div>
+  </div>
+</header>
+
+<nav class="subnav no-print">
+  <div class="wrap">
+    <a href="#setup">1. First-time setup</a>
+    <a href="#qr-journey">2. Guest QR journey</a>
+    <a href="#order-flow">3. Order lifecycle</a>
+    <a href="#payments">4. Payments</a>
+    <a href="#modules">5. Module map</a>
+    <a href="#security">6. Security model</a>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+
+<!-- ============ 1. SETUP ============ -->
+<section id="setup">
+  <h2><span class="num">1</span> First-time setup</h2>
+  <p class="section-intro">From empty account to live table QR codes in five moves. Skip nothing, it takes about ten minutes.</p>
+
+  <div class="diagram">
+    <svg viewBox="0 0 1080 210" width="1080" height="210" role="img" aria-label="Setup flow from account creation to going live">
+      <defs>
+        <marker id="ros-arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#a8a29e"/></marker>
+        <marker id="ros-arrow-brand" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#059669"/></marker>
+      </defs>
+
+      <rect class="d-box brand" x="8" y="46" width="190" height="76" rx="12"/>
+      <text class="d-label" x="103" y="76">Create account</text>
+      <text class="d-sub" x="103" y="97">restrauntos.shop → Sign up</text>
+
+      <rect class="d-box" x="222" y="46" width="190" height="76" rx="12"/>
+      <text class="d-label" x="317" y="76">Setup wizard</text>
+      <text class="d-sub" x="317" y="97">Tax · Tables · Menu · QR</text>
+
+      <rect class="d-box" x="436" y="46" width="190" height="76" rx="12"/>
+      <text class="d-label" x="531" y="76">Choose a plan</text>
+      <text class="d-sub" x="531" y="97">Gateway or QR / UPI</text>
+
+      <rect class="d-box amber" x="650" y="46" width="190" height="76" rx="12"/>
+      <text class="d-label" x="745" y="76">Payment check</text>
+      <text class="d-sub" x="745" y="97">instant, or UTR ≤ 24 h</text>
+
+      <rect class="d-box solid" x="864" y="46" width="200" height="76" rx="12"/>
+      <text class="d-label light" x="964" y="76">Go live</text>
+      <text class="d-sub light" x="964" y="97">print QR → guests order</text>
+
+      <path class="d-arrow brand" d="M198,84 H216"/>
+      <path class="d-arrow" d="M412,84 H430"/>
+      <path class="d-arrow" d="M626,84 H644"/>
+      <path class="d-arrow" d="M840,84 H858"/>
+
+      <text class="d-band-label" x="8" y="26">SIGN UP</text>
+      <text class="d-band-label" x="222" y="26">CONFIGURE</text>
+      <text class="d-band-label" x="436" y="26">SUBSCRIBE</text>
+      <text class="d-band-label" x="650" y="26">VERIFY</text>
+      <text class="d-band-label" x="864" y="26">LAUNCH</text>
+
+      <path class="d-dash" d="M745,122 V158 H531 V140"/>
+      <text class="d-flow" x="638" y="176">rejected → fix reference, resubmit</text>
+    </svg>
+    <p class="caption">Fig 1 — Setup flow. Every stage is resumable; a rejected payment returns you to step 4, never to zero.</p>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <h4>Create the account</h4>
+      <p>Name, email, password. You land in the wizard — no sales call, no waiting.</p>
+    </div>
+    <div class="step">
+      <h4>Run the four wizard steps</h4>
+      <p><b>Tax &amp; currencies</b> sets the numbers every bill will use. <b>Floor &amp; tables</b> creates the tables your QR codes map to. <b>Menu catalog</b> is what guests will see. <b>QR launch</b> gives you the printable codes.</p>
+    </div>
+    <div class="step">
+      <h4>Subscribe</h4>
+      <p>Gateway payment activates immediately. QR/UPI payment means you transfer, submit the UTR, and the platform admin verifies it inside a 24-hour review window with a live countdown in <b>Subscription &amp; Billing</b>.</p>
+    </div>
+    <div class="step">
+      <h4>Print and place</h4>
+      <p>One code per table. Scanning opens <code>/m/your-slug</code> — your restaurant and nothing else.</p>
+    </div>
+    <div class="step">
+      <h4>Take the first order</h4>
+      <p>It appears in POS and on the Kitchen display at the same instant. The full lifecycle is diagram 3.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. QR JOURNEY ============ -->
+<section id="qr-journey">
+  <h2><span class="num">2</span> The guest QR journey</h2>
+  <p class="section-intro">What happens between a guest scanning your code and the kitchen getting the ticket. No account, no app download, no phone number.</p>
+
+  <div class="diagram">
+    <svg viewBox="0 0 1080 300" width="1080" height="300" role="img" aria-label="Guest journey from QR scan to order placed">
+      <defs>
+        <marker id="ros-arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#a8a29e"/></marker>
+        <marker id="ros-arrow-brand" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#059669"/></marker>
+      </defs>
+
+      <!-- lane 1: guest phone -->
+      <rect class="d-band" x="8" y="16" width="1064" height="130" rx="14"/>
+      <text class="d-band-label" x="24" y="40">GUEST PHONE — NO LOGIN</text>
+
+      <rect class="d-box brand" x="34" y="56" width="160" height="66" rx="11"/>
+      <text class="d-label" x="114" y="83">Scan QR</text>
+      <text class="d-sub" x="114" y="103">camera → /m/slug</text>
+
+      <rect class="d-box" x="234" y="56" width="170" height="66" rx="11"/>
+      <text class="d-label" x="319" y="83">Browse menu</text>
+      <text class="d-sub" x="319" y="103">mobile-width column</text>
+
+      <rect class="d-box" x="444" y="56" width="170" height="66" rx="11"/>
+      <text class="d-label" x="529" y="83">Add / Add +</text>
+      <text class="d-sub" x="529" y="103">customize opens in place</text>
+
+      <rect class="d-box" x="654" y="56" width="170" height="66" rx="11"/>
+      <text class="d-label" x="739" y="83">Cart &amp; coupon</text>
+      <text class="d-sub" x="739" y="103">table T4 attached</text>
+
+      <rect class="d-box solid" x="864" y="56" width="184" height="66" rx="11"/>
+      <text class="d-label light" x="956" y="83">Place order</text>
+      <text class="d-sub light" x="956" y="103">receipt token issued</text>
+
+      <path class="d-arrow brand" d="M194,89 H228"/>
+      <path class="d-arrow" d="M404,89 H438"/>
+      <path class="d-arrow" d="M614,89 H648"/>
+      <path class="d-arrow" d="M824,89 H858"/>
+
+      <!-- lane 2: platform -->
+      <rect class="d-band" x="8" y="168" width="1064" height="116" rx="14"/>
+      <text class="d-band-label" x="24" y="192">RESTAURANT STAFF — SEES IT INSTANTLY</text>
+
+      <rect class="d-box sky" x="34" y="208" width="230" height="58" rx="11"/>
+      <text class="d-label" x="149" y="232">Validated server-side</text>
+      <text class="d-sub" x="149" y="251">table exists · coupon real · items exist</text>
+
+      <rect class="d-box sky" x="304" y="208" width="230" height="58" rx="11"/>
+      <text class="d-label" x="419" y="232">POS + Kitchen both ring</text>
+      <text class="d-sub" x="419" y="251">status PLACED · timer starts</text>
+
+      <rect class="d-box" x="574" y="208" width="230" height="58" rx="11"/>
+      <text class="d-label" x="689" y="232">Guest tracks status</text>
+      <text class="d-sub" x="689" y="251">placed → cooking → ready</text>
+
+      <rect class="d-box amber" x="844" y="208" width="204" height="58" rx="11"/>
+      <text class="d-label" x="946" y="232">Optional review</text>
+      <text class="d-sub" x="946" y="251">name → stars → comment</text>
+
+      <path class="d-arrow" d="M264,237 H298"/>
+      <path class="d-arrow" d="M534,237 H568"/>
+      <path class="d-arrow" d="M804,237 H838"/>
+
+      <path class="d-dash" d="M956,122 V146 H149 V196"/>
+      <text class="d-flow" x="560" y="140">order flows down the moment it is placed</text>
+    </svg>
+    <p class="caption">Fig 2 — Guest journey. The guest only ever touches this restaurant's public menu; validation happens on the server, not in the browser.</p>
+  </div>
+
+  <div class="grid grid-3">
+    <div class="card">
+      <span class="tag">Design rule</span>
+      <h4>Add, not Choose</h4>
+      <p style="font-size:14.5px;color:var(--ink-2)">Every dish shows <b>Add / Add +</b> under the picture. Tapping again opens customization (quantity, notes, variants) right there in the list — the guest never loses their place in the menu.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Design rule</span>
+      <h4>Phone layout on every screen</h4>
+      <p style="font-size:14.5px;color:var(--ink-2)">On a PC the menu stays a 390–430px phone-width column — no desktop stretching, no clipped corners, no gap at the top. It looks the same everywhere.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Design rule</span>
+      <h4>Reviews need a name</h4>
+      <p style="font-size:14.5px;color:var(--ink-2)">Stars alone don't submit — the guest gives a display name first, then stars, then a comment. Published reviews scroll as an animated marquee on your page.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. ORDER LIFECYCLE ============ -->
+<section id="order-flow">
+  <h2><span class="num">3</span> Order lifecycle — table to ledger</h2>
+  <p class="section-intro">Two entrances (guest QR and counter POS), one queue, one kitchen, one ledger. This is the diagram to remember.</p>
+
+  <div class="diagram">
+    <svg viewBox="0 0 1100 310" width="1100" height="310" role="img" aria-label="Order lifecycle from guest or POS to kitchen to settlement to reports">
+      <defs>
+        <marker id="ros-arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#a8a29e"/></marker>
+        <marker id="ros-arrow-brand" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#059669"/></marker>
+      </defs>
+
+      <text class="d-band-label" x="10" y="20">ENTRANCE A — GUEST QR</text>
+      <rect class="d-box brand" x="10" y="30" width="150" height="64" rx="11"/>
+      <text class="d-label" x="85" y="56">Scan &amp; browse</text>
+      <text class="d-sub" x="85" y="76">your menu only</text>
+
+      <rect class="d-box brand" x="180" y="30" width="150" height="64" rx="11"/>
+      <text class="d-label" x="255" y="56">Add to cart</text>
+      <text class="d-sub" x="255" y="76">customize in place</text>
+
+      <rect class="d-box brand" x="350" y="30" width="150" height="64" rx="11"/>
+      <text class="d-label" x="425" y="56">Place order</text>
+      <text class="d-sub" x="425" y="76">table attached</text>
+
+      <text class="d-band-label" x="10" y="136">ENTRANCE B — COUNTER POS</text>
+      <rect class="d-box sky" x="10" y="146" width="150" height="64" rx="11"/>
+      <text class="d-label" x="85" y="172">Staff opens POS</text>
+      <text class="d-sub" x="85" y="192">dine-in / takeaway</text>
+
+      <rect class="d-box sky" x="180" y="146" width="150" height="64" rx="11"/>
+      <text class="d-label" x="255" y="172">Cart &amp; table</text>
+      <text class="d-sub" x="255" y="192">discount · tax live</text>
+
+      <rect class="d-box sky" x="350" y="146" width="150" height="64" rx="11"/>
+      <text class="d-label" x="425" y="172">Send to kitchen</text>
+      <text class="d-sub" x="425" y="192">KOT raised</text>
+
+      <!-- merge -->
+      <rect class="d-box dark" x="545" y="88" width="175" height="64" rx="11"/>
+      <text class="d-label light" x="632" y="114">Order · PLACED</text>
+      <text class="d-sub light" x="632" y="134">one shared queue</text>
+      <path class="d-arrow brand" d="M500,62 H522 V120 H539"/>
+      <path class="d-arrow brand" d="M500,178 H522 V120 H539"/>
+
+      <!-- kitchen -->
+      <rect class="d-box amber" x="755" y="88" width="180" height="64" rx="11"/>
+      <text class="d-label" x="845" y="114">Kitchen display</text>
+      <text class="d-sub" x="845" y="134">start cooking → ready</text>
+      <path class="d-arrow brand" d="M720,120 H749"/>
+
+      <!-- settle -->
+      <rect class="d-box solid" x="960" y="88" width="130" height="64" rx="11"/>
+      <text class="d-label light" x="1025" y="114">Settle</text>
+      <text class="d-sub light" x="1025" y="134">PAID</text>
+      <path class="d-arrow brand" d="M935,120 H954"/>
+
+      <!-- cancel -->
+      <rect class="d-box rose" x="545" y="228" width="175" height="64" rx="11"/>
+      <text class="d-label" x="632" y="254">Cancelled</text>
+      <text class="d-sub" x="632" y="274">reason required</text>
+      <path class="d-dash" d="M845,152 V196 H632 V222"/>
+
+      <!-- ledger -->
+      <rect class="d-box" x="755" y="228" width="335" height="64" rx="11"/>
+      <text class="d-label" x="922" y="254">Analytics · Tax ledger · Receipt</text>
+      <text class="d-sub" x="922" y="274">sale, tax and payment recorded for reports</text>
+      <path class="d-arrow" d="M1025,152 V222"/>
+    </svg>
+    <p class="caption">Fig 3 — Order lifecycle. Both entrances converge into a single order record, so analytics never split "online" from "counter".</p>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Status</th><th>Set by</th><th>What happens next</th></tr></thead>
+      <tbody>
+        <tr><td><code>PLACED</code></td><td>Guest or cashier</td><td>Ticket appears on the Kitchen display with a running timer</td></tr>
+        <tr><td><code>PREPARING</code></td><td>Kitchen taps "Start cooking"</td><td>POS shows the order is in progress</td></tr>
+        <tr><td><code>READY</code></td><td>Kitchen taps "Mark ready"</td><td>Staff serves; cashier settles in POS</td></tr>
+        <tr><td><code>PAID</code></td><td>Cashier settles</td><td>Receipt, analytics and tax ledger all update</td></tr>
+        <tr><td><code>CANCELLED</code></td><td>Either side, with confirmation</td><td>Reason is stored; ticket leaves the active board</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ 4. PAYMENTS ============ -->
+<section id="payments">
+  <h2><span class="num">4</span> How plan payments are verified</h2>
+  <p class="section-intro">RestaurantOS never trusts the browser to say "I paid". A payment only becomes real when the server has proof.</p>
+
+  <div class="diagram">
+    <svg viewBox="0 0 1100 330" width="1100" height="330" role="img" aria-label="Payment verification flow with approval and rejection branches">
+      <defs>
+        <marker id="ros-arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#a8a29e"/></marker>
+        <marker id="ros-arrow-brand" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#059669"/></marker>
+      </defs>
+
+      <rect class="d-box" x="10" y="40" width="170" height="66" rx="11"/>
+      <text class="d-label" x="95" y="67">Pick a plan</text>
+      <text class="d-sub" x="95" y="87">monthly or yearly</text>
+
+      <rect class="d-box" x="210" y="40" width="180" height="66" rx="11"/>
+      <text class="d-label" x="300" y="67">Checkout order</text>
+      <text class="d-sub" x="300" y="87">created server-side</text>
+
+      <rect class="d-box amber" x="420" y="40" width="180" height="66" rx="11"/>
+      <text class="d-label" x="510" y="67">Transfer money</text>
+      <text class="d-sub" x="510" y="87">UPI / gateway</text>
+
+      <rect class="d-box amber" x="630" y="40" width="190" height="66" rx="11"/>
+      <text class="d-label" x="725" y="67">Submit UTR</text>
+      <text class="d-sub" x="725" y="87">status PENDING_REVIEW</text>
+
+      <rect class="d-box dark" x="850" y="40" width="240" height="66" rx="11"/>
+      <text class="d-label light" x="970" y="67">Platform admin verifies</text>
+      <text class="d-sub light" x="970" y="87">full reference, super-admin only</text>
+
+      <path class="d-arrow brand" d="M180,73 H204"/>
+      <path class="d-arrow" d="M390,73 H414"/>
+      <path class="d-arrow" d="M600,73 H624"/>
+      <path class="d-arrow brand" d="M820,73 H844"/>
+
+      <!-- approval branch -->
+      <rect class="d-box brand" x="630" y="196" width="240" height="70" rx="11"/>
+      <text class="d-label" x="750" y="224">Approved</text>
+      <text class="d-sub" x="750" y="245">workspace provisioned · ACTIVE</text>
+      <path class="d-arrow brand" d="M970,106 V150 H750 V190"/>
+
+      <!-- rejection branch -->
+      <rect class="d-box rose" x="330" y="196" width="240" height="70" rx="11"/>
+      <text class="d-label" x="450" y="224">Rejected</text>
+      <text class="d-sub" x="450" y="245">note attached · resubmit allowed</text>
+      <path class="d-arrow" d="M630,136 V170 H450 V190"/>
+
+      <path class="d-dash" d="M330,231 H150 V112"/>
+      <text class="d-flow" x="238" y="252">back to checkout, no charge lost</text>
+
+      <!-- audit strip -->
+      <rect class="d-band" x="890" y="196" width="200" height="70" rx="11"/>
+      <text class="d-band-label" x="990" y="220">AUDIT LOG</text>
+      <text class="d-sub" x="990" y="242">event stored with</text>
+      <text class="d-sub" x="990" y="258">MASKED reference</text>
+      <path class="d-dash" d="M870,231 H890"/>
+
+      <text class="d-flow" x="550" y="306">24-hour review window · live countdown in Subscription &amp; Billing</text>
+      <path class="d-dash" d="M550,286 V300"/>
+    </svg>
+    <p class="caption">Fig 4 — Payment verification. The owner sees only a masked reference (****B840); the full UTR exists solely in the super-admin reconciliation view.</p>
+  </div>
+
+  <div class="callout"><strong>Why the wait?</strong> A manual UPI transfer cannot be proven by the browser — anyone could claim to have paid. A human (or a gateway webhook) confirms the money actually moved, then the workspace is provisioned. The audit trail records who approved it, when, and with which (masked) reference.</div>
+</section>
+
+<!-- ============ 5. MODULE MAP ============ -->
+<section id="modules">
+  <h2><span class="num">5</span> Module map — what connects to what</h2>
+  <p class="section-intro">One dashboard, nine tabs, four always-available screens. Every arrow is a live link inside the app.</p>
+
+  <div class="diagram">
+    <svg viewBox="0 0 1080 430" width="1080" height="430" role="img" aria-label="Dashboard module map">
+      <defs>
+        <marker id="ros-arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#a8a29e"/></marker>
+        <marker id="ros-arrow-brand" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#059669"/></marker>
+      </defs>
+
+      <!-- hub -->
+      <rect class="d-box solid" x="440" y="175" width="200" height="86" rx="14"/>
+      <text class="d-label light" x="540" y="208">Dashboard</text>
+      <text class="d-sub light" x="540" y="230">9 tabs · one restaurant</text>
+
+      <!-- top row -->
+      <rect class="d-box" x="30" y="30" width="180" height="62" rx="11"/>
+      <text class="d-label" x="120" y="55">1 · Overview</text>
+      <text class="d-sub" x="120" y="74">KPIs &amp; quick launch</text>
+
+      <rect class="d-box" x="240" y="30" width="180" height="62" rx="11"/>
+      <text class="d-label" x="330" y="55">2 · Analytics</text>
+      <text class="d-sub" x="330" y="74">charts &amp; trends</text>
+
+      <rect class="d-box" x="450" y="30" width="180" height="62" rx="11"/>
+      <text class="d-label" x="540" y="55">3 · Orders</text>
+      <text class="d-sub" x="540" y="74">search · refunds</text>
+
+      <rect class="d-box" x="660" y="30" width="180" height="62" rx="11"/>
+      <text class="d-label" x="750" y="55">4 · Menu</text>
+      <text class="d-sub" x="750" y="74">items &amp; categories</text>
+
+      <rect class="d-box" x="870" y="30" width="180" height="62" rx="11"/>
+      <text class="d-label" x="960" y="55">5 · Branding</text>
+      <text class="d-sub" x="960" y="74">customer page</text>
+
+      <!-- bottom row -->
+      <rect class="d-box" x="30" y="340" width="180" height="62" rx="11"/>
+      <text class="d-label" x="120" y="365">6 · Inventory</text>
+      <text class="d-sub" x="120" y="384">stock &amp; thresholds</text>
+
+      <rect class="d-box" x="240" y="340" width="180" height="62" rx="11"/>
+      <text class="d-label" x="330" y="365">7 · Staff</text>
+      <text class="d-sub" x="330" y="384">roles &amp; access</text>
+
+      <rect class="d-box" x="450" y="340" width="180" height="62" rx="11"/>
+      <text class="d-label" x="540" y="365">8 · Tax &amp; ledger</text>
+      <text class="d-sub" x="540" y="384">reports · CSV</text>
+
+      <rect class="d-box" x="660" y="340" width="180" height="62" rx="11"/>
+      <text class="d-label" x="750" y="365">9 · Messages</text>
+      <text class="d-sub" x="750" y="384">guest inbox</text>
+
+      <rect class="d-box amber" x="870" y="340" width="180" height="62" rx="11"/>
+      <text class="d-label" x="960" y="365">QR Codes</text>
+      <text class="d-sub" x="960" y="384">print per table</text>
+
+      <!-- side screens -->
+      <rect class="d-box sky" x="30" y="190" width="150" height="60" rx="11"/>
+      <text class="d-label" x="105" y="215">POS</text>
+      <text class="d-sub" x="105" y="234">counter terminal</text>
+
+      <rect class="d-box sky" x="900" y="190" width="150" height="60" rx="11"/>
+      <text class="d-label" x="975" y="215">Kitchen</text>
+      <text class="d-sub" x="975" y="234">ticket board</text>
+
+      <rect class="d-box brand" x="215" y="190" width="150" height="60" rx="11"/>
+      <text class="d-label" x="290" y="215">Guest menu</text>
+      <text class="d-sub" x="290" y="234">/m/slug</text>
+
+      <rect class="d-box" x="715" y="190" width="150" height="60" rx="11"/>
+      <text class="d-label" x="790" y="215">Billing</text>
+      <text class="d-sub" x="790" y="234">plan &amp; invoices</text>
+
+      <!-- spokes -->
+      <path class="d-arrow" d="M120,92 L440,190"/>
+      <path class="d-arrow" d="M330,92 L462,178"/>
+      <path class="d-arrow" d="M540,92 V169"/>
+      <path class="d-arrow" d="M750,92 L618,178"/>
+      <path class="d-arrow" d="M960,92 L640,190"/>
+      <path class="d-arrow" d="M120,340 L440,246"/>
+      <path class="d-arrow" d="M330,340 L462,258"/>
+      <path class="d-arrow" d="M540,340 V270"/>
+      <path class="d-arrow" d="M750,340 L618,258"/>
+      <path class="d-arrow" d="M960,340 L640,246"/>
+
+      <path class="d-arrow brand" d="M440,218 H371"/>
+      <path class="d-arrow brand" d="M640,218 H709"/>
+      <path class="d-arrow brand" d="M400,190 L300,228"/>
+      <path class="d-arrow" d="M680,190 L780,228"/>
+    </svg>
+    <p class="caption">Fig 5 — Module map. Green arrows are the always-available screens (POS, Kitchen, Guest menu, Billing); numbered spokes are the nine dashboard tabs.</p>
+  </div>
+</section>
+
+<!-- ============ 6. SECURITY ============ -->
+<section id="security">
+  <h2><span class="num">6</span> The security model</h2>
+  <p class="section-intro">Why no one can touch another restaurant's data — and why errors never look like a scam.</p>
+
+  <div class="diagram">
+    <svg viewBox="0 0 1100 470" width="1100" height="470" role="img" aria-label="Security architecture with tenant isolation boundaries">
+      <defs>
+        <marker id="ros-arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#a8a29e"/></marker>
+        <marker id="ros-arrow-brand" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#059669"/></marker>
+      </defs>
+
+      <!-- clients -->
+      <rect class="d-box brand" x="20" y="40" width="230" height="70" rx="12"/>
+      <text class="d-label" x="135" y="68">Guest (QR scan)</text>
+      <text class="d-sub" x="135" y="90">public menu only</text>
+
+      <rect class="d-box sky" x="20" y="150" width="230" height="70" rx="12"/>
+      <text class="d-label" x="135" y="178">Owner / staff</text>
+      <text class="d-sub" x="135" y="200">session + role</text>
+
+      <rect class="d-box amber" x="20" y="260" width="230" height="70" rx="12"/>
+      <text class="d-label" x="135" y="288">Super admin</text>
+      <text class="d-sub" x="135" y="310">platform scope</text>
+
+      <rect class="d-box rose" x="20" y="370" width="230" height="70" rx="12"/>
+      <text class="d-label" x="135" y="398">Tamper attempt</text>
+      <text class="d-sub" x="135" y="420">fake ids · edited links</text>
+
+      <!-- edge -->
+      <rect class="d-box dark" x="330" y="150" width="200" height="150" rx="14"/>
+      <text class="d-label light" x="430" y="196">HTTPS edge</text>
+      <text class="d-sub light" x="430" y="218">nginx · HSTS · CSP</text>
+      <text class="d-sub light" x="430" y="238">frame &amp; MIME guards</text>
+      <text class="d-sub light" x="430" y="262">rate limiting</text>
+
+      <!-- app -->
+      <rect class="d-box solid" x="610" y="150" width="220" height="150" rx="14"/>
+      <text class="d-label light" x="720" y="190">Application</text>
+      <text class="d-sub light" x="720" y="214">auth · role check</text>
+      <text class="d-sub light" x="720" y="236">tenant isolation</text>
+      <text class="d-sub light" x="720" y="258">validation · masking</text>
+      <text class="d-sub light" x="720" y="280">friendly errors</text>
+
+      <!-- vaults -->
+      <rect class="d-band" x="890" y="40" width="190" height="140" rx="14"/>
+      <text class="d-band-label" x="985" y="66">RESTAURANT A</text>
+      <rect class="d-box" x="910" y="80" width="150" height="38" rx="8"/>
+      <text class="d-sub" x="985" y="104">menu · orders · staff</text>
+      <rect class="d-box" x="910" y="126" width="150" height="38" rx="8"/>
+      <text class="d-sub" x="985" y="150">billing · reports</text>
+
+      <rect class="d-band" x="890" y="260" width="190" height="140" rx="14"/>
+      <text class="d-band-label" x="985" y="286">RESTAURANT B</text>
+      <rect class="d-box" x="910" y="300" width="150" height="38" rx="8"/>
+      <text class="d-sub" x="985" y="324">menu · orders · staff</text>
+      <rect class="d-box" x="930" y="346" width="110" height="38" rx="8"/>
+      <text class="d-sub" x="985" y="370">never crosses</text>
+
+      <!-- arrows -->
+      <path class="d-arrow brand" d="M250,75 H290 V200 H324"/>
+      <path class="d-arrow brand" d="M250,185 H324"/>
+      <path class="d-arrow" d="M250,295 H290 V250 H324"/>
+      <path class="d-arrow" d="M530,225 H604"/>
+      <path class="d-arrow brand" d="M830,190 C860,150 870,130 884,120"/>
+      <path class="d-arrow brand" d="M830,260 C860,300 870,320 884,330"/>
+
+      <!-- blocked -->
+      <path class="d-dash" d="M250,405 H290 V430 H830 V404"/>
+      <text class="d-flow" x="560" y="452">401 / 403 / 404 — no data crosses the boundary</text>
+
+      <!-- error lane -->
+      <rect class="d-box amber" x="610" y="40" width="220" height="70" rx="12"/>
+      <text class="d-label" x="720" y="68">On any crash</text>
+      <text class="d-sub" x="720" y="90">maintenance message + incident id</text>
+      <path class="d-dash" d="M720,110 V144"/>
+    </svg>
+    <p class="caption">Fig 6 — Security model. Data lives in per-restaurant vaults; every request is authenticated, authorised and scoped before it can reach one.</p>
+  </div>
+
+  <div class="grid grid-2">
+    <div class="card">
+      <span class="tag">Checked before release</span>
+      <h4>24 live security probes</h4>
+      <div class="feature-list">
+        <div class="feature"><span class="mark">✓</span><div>Unauthenticated owner/admin endpoints → <b>401</b></div></div>
+        <div class="feature"><span class="mark">✓</span><div>Forged tenant ID → <b>401</b>, never another restaurant's rows</div></div>
+        <div class="feature"><span class="mark">✓</span><div>Super-admin token on an owner route → <b>401</b></div></div>
+        <div class="feature"><span class="mark">✓</span><div>No stack trace, path or personal data in error bodies</div></div>
+        <div class="feature"><span class="mark">✓</span><div>HSTS, CSP, nosniff, frame options present; no server banner</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <span class="tag">Error language</span>
+      <h4>What you'll actually see</h4>
+      <div class="feature-list">
+        <div class="feature"><span class="mark">→</span><div><b>Server fault:</b> "We are carrying out scheduled maintenance on this section. Your data is safe — please try again in a moment." plus <code>srv-…</code></div></div>
+        <div class="feature"><span class="mark">→</span><div><b>UI fault:</b> "This screen could not load. Reload the app and try again." plus <code>ui-…</code></div></div>
+        <div class="feature"><span class="mark">→</span><div><b>Never shown:</b> stack traces, file paths, SQL, emails, tokens, other users' names</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout"><strong>Why this wording?</strong> A raw error page looks like a broken, possibly fraudulent site. A calm maintenance notice with an incident ID says: the system is in control, your data is safe, here is how to report this. That is the standard every release is held to.</div>
+</section>
+
+</div>
+</main>
+
+<footer class="doc-footer">
+  <div class="wrap">
+    <span>© 2026 RestaurantOS · Visual E-Guide v5.9</span>
+    <span><a href="index.html">Documentation Centre</a> · <a href="manual.html">Manual</a> · <a href="advert.html">Overview</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

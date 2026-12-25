@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>RestaurantOS — The problem, the solution, the features</title>
+<meta name="description" content="RestaurantOS product overview: the daily problems restaurants face, how RestaurantOS solves them, and the complete feature list." />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="doc-header">
+  <div class="wrap">
+    <p class="kicker">RestaurantOS · Product Overview</p>
+    <h1>Your restaurant runs on paper, WhatsApp and three apps.<br/>We replace all of it with one screen.</h1>
+    <p class="lede">QR ordering, counter POS, a kitchen display, GST-ready billing and live analytics — in a single workspace that costs less than one missed order a week.</p>
+    <div class="meta">
+      <span class="pill">restrauntos.shop</span>
+      <span class="pill neutral">For restaurant owners</span>
+      <span class="pill neutral">~6 min read</span>
+      <a class="pill amber" href="pdf/RestaurantOS-Product-Overview.pdf">↓ Download PDF</a>
+    </div>
+  </div>
+</header>
+
+<nav class="subnav no-print">
+  <div class="wrap">
+    <a href="#problem">1. The problem</a>
+    <a href="#solution">2. The solution</a>
+    <a href="#features">3. Features</a>
+    <a href="#proof">4. Proof &amp; trust</a>
+    <a href="#pricing">5. Getting started</a>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+
+<!-- ============ PROBLEM ============ -->
+<section id="problem">
+  <h2><span class="num">1</span> The problem</h2>
+  <p class="section-intro">A busy Saturday at a mid-size restaurant today looks like this:</p>
+
+  <div class="grid grid-3">
+    <div class="card rose">
+      <span class="tag" style="color:var(--rose)">Problem 1</span>
+      <h4>Orders get lost in the noise</h4>
+      <p style="font-size:14.5px;color:var(--ink-2)">A waiter shouts an order, another writes it on a slip, a third types it into a phone. Something gets missed, something gets duplicated, and the guest waits 25 minutes for the wrong dish.</p>
+    </div>
+    <div class="card rose">
+      <span class="tag" style="color:var(--rose)">Problem 2</span>
+      <h4>The kitchen and the counter don't talk</h4>
+      <p style="font-size:14.5px;color:var(--ink-2)">The billing app knows the bill. The kitchen knows nothing until the slip arrives — if it arrives. "Is it ready?" becomes the most asked question in the restaurant.</p>
+    </div>
+    <div class="card rose">
+      <span class="tag" style="color:var(--rose)">Problem 3</span>
+      <h4>Online orders live in a different world</h4>
+      <p style="font-size:14.5px;color:var(--ink-2)">QR menus, takeaway, Zomato, dine-in — five lists, five numbers. At closing time nobody can say with confidence what the day actually earned.</p>
+    </div>
+    <div class="card rose">
+      <span class="tag" style="color:var(--rose)">Problem 4</span>
+      <h4>No idea what's working</h4>
+      <p style="font-size:14.5px;color:var(--ink-2)">Which dish earns the most? Which hour is dead? Which table turns slowest? The answers exist in a pile of bills that nobody has time to read.</p>
+    </div>
+    <div class="card rose">
+      <span class="tag" style="color:var(--rose)">Problem 5</span>
+      <h4>Staff permissions are trust-based</h4>
+      <p style="font-size:14.5px;color:var(--ink-2)">Everyone has the same login. Anyone can void a bill, edit the menu or read every report. Disputes end with "who changed this?" and no answer.</p>
+    </div>
+    <div class="card rose">
+      <span class="tag" style="color:var(--rose)">Problem 6</span>
+      <h4>Software that looks like a scam</h4>
+      <p style="font-size:14.5px;color:var(--ink-2)">When an app crashes, it shows a wall of red text — or worse, a blank screen. Guests and staff don't think "bug", they think "my money / my data is gone".</p>
+    </div>
+  </div>
+
+  <div class="callout danger"><strong>The cost is real.</strong> One lost order, one duplicated discount, one evening of "I thought you sent it to the kitchen" costs more than a monthly subscription. The problem was never a lack of apps — it was a lack of <em>one</em>.</div>
+</section>
+
+<!-- ============ SOLUTION ============ -->
+<section id="solution">
+  <h2><span class="num">2</span> The solution</h2>
+  <p class="section-intro">RestaurantOS is one workspace where the guest, the counter, the kitchen and the owner all look at the <b>same order</b> — at the same time.</p>
+
+  <div class="diagram">
+    <svg viewBox="0 0 1080 300" width="1080" height="300" role="img" aria-label="RestaurantOS unifies guest, counter, kitchen and owner on one order">
+      <defs>
+        <marker id="ros-arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#a8a29e"/></marker>
+        <marker id="ros-arrow-brand" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#059669"/></marker>
+      </defs>
+
+      <rect class="d-box brand" x="20" y="30" width="230" height="76" rx="12"/>
+      <text class="d-label" x="135" y="60">Guest scans QR</text>
+      <text class="d-sub" x="135" y="82">browses · adds · orders</text>
+
+      <rect class="d-box sky" x="20" y="170" width="230" height="76" rx="12"/>
+      <text class="d-label" x="135" y="200">Counter POS</text>
+      <text class="d-sub" x="135" y="222">staff enters · settles bills</text>
+
+      <rect class="d-box solid" x="420" y="100" width="250" height="100" rx="16"/>
+      <text class="d-label light" x="545" y="138">ONE ORDER RECORD</text>
+      <text class="d-sub light" x="545" y="162">same status, same timer</text>
+      <text class="d-sub light" x="545" y="182">same money, everywhere</text>
+
+      <rect class="d-box amber" x="830" y="30" width="230" height="76" rx="12"/>
+      <text class="d-label" x="945" y="60">Kitchen display</text>
+      <text class="d-sub" x="945" y="82">tickets · start · ready</text>
+
+      <rect class="d-box" x="830" y="170" width="230" height="76" rx="12"/>
+      <text class="d-label" x="945" y="200">Owner dashboard</text>
+      <text class="d-sub" x="945" y="222">sales · tax · reports</text>
+
+      <path class="d-arrow brand" d="M250,68 C330,68 350,120 414,132"/>
+      <path class="d-arrow brand" d="M250,208 C330,208 350,170 414,164"/>
+      <path class="d-arrow brand" d="M670,132 C740,120 770,68 824,68"/>
+      <path class="d-arrow brand" d="M670,164 C740,170 770,208 824,208"/>
+
+      <text class="d-flow" x="545" y="46">write once — everyone reads the same truth</text>
+      <text class="d-flow" x="545" y="266">no re-entry · no second list · no end-of-day guesswork</text>
+    </svg>
+    <p class="caption">One order record, four views. What the guest submitted is what the kitchen cooks and what the owner reports.</p>
+  </div>
+
+  <h3>Five decisions that make it work</h3>
+  <div class="steps">
+    <div class="step">
+      <h4>Orders converge, they don't multiply</h4>
+      <p>Guest QR and counter POS feed the same queue. Analytics can never disagree with itself because there is only one source.</p>
+    </div>
+    <div class="step">
+      <h4>The kitchen gets its own screen, not a bill printer</h4>
+      <p>Tickets arrive live with a timer and two buttons: <b>Start cooking</b>, <b>Mark ready</b>. No payment data, no refund buttons — nothing to distract the chef.</p>
+    </div>
+    <div class="step">
+      <h4>The guest page is your page</h4>
+      <p>Your name, your banner, your theme, your menu — a phone-width column that looks identical on every device. Your QR code opens your restaurant and only your restaurant.</p>
+    </div>
+    <div class="step">
+      <h4>Permissions are enforced, not hoped for</h4>
+      <p>Roles live on the server. A cashier cannot open reports; a kitchen account cannot see money. Attempts are refused before any data is loaded.</p>
+    </div>
+    <div class="step">
+      <h4>Failures look like maintenance, never like fraud</h4>
+      <p>If something breaks, you get a calm message, an incident ID and the promise that your data is safe — never a stack trace, never another user's information, never a screen that makes guests doubt the bill.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURES ============ -->
+<section id="features">
+  <h2><span class="num">3</span> Everything you get</h2>
+  <p class="section-intro">Included in every plan unless noted. No per-order commission, no surprise add-ons.</p>
+
+  <h3>Front of house</h3>
+  <div class="grid grid-2">
+    <div class="card">
+      <span class="tag">QR ordering</span>
+      <div class="feature-list">
+        <div class="feature"><span class="mark">✓</span><div><b>Table QR codes</b> — generated per table, downloadable and printable</div></div>
+        <div class="feature"><span class="mark">✓</span><div><b>Guest menu</b> — photos, descriptions, veg/non-veg flags, live availability</div></div>
+        <div class="feature"><span class="mark">✓</span><div><b>Add / Add + buttons</b> under every dish; customization opens in place</div></div>
+        <div class="feature"><span class="mark">✓</span><div><b>Coupons</b> — percentage or flat, validated server-side at checkout</div></div>
+        <div class="feature"><span class="mark">✓</span><div><b>Order tracking</b> by receipt token — placed → cooking → ready</div></div>
+        <div class="feature"><span class="mark">✓</span><div><b>Reviews with a name</b> — name, stars, comment; animated marquee on your page</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <span class="tag">Counter</span>
+      <div class="feature-list">
+        <div class="feature"><span class="mark">✓</span><div><b>POS terminal</b> — categories, search, cart, table or takeaway</div></div>
+        <div class="feature"><span class="mark">✓</span><div><b>Discounts &amp; tax</b> computed live before you settle</div></div>
+        <div class="feature"><span class="mark">✓</span><div><b>Payments</b> — cash, UPI QR, card; UPI can carry a reference</div></div>
+        <div class="feature"><span class="mark">✓</span><div><b>KOT dispatch</b> — one tap sends the ticket to the kitchen</div></div>
+        <div class="feature"><span class="mark">✓</span><div><b>Order lookup</b> — find any order by receipt token, no login needed</div></div>
+        <div class="feature"><span class="mark">✓</span><div><b>Receipts</b> — settle, print, and the sale lands in analytics instantly</div></div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Back of house</h3>
+  <div class="grid grid-2">
+    <div class="card">
+      <span class="tag">Kitchen</span>
+      <div class="feature-list">
+        <div class="feature"><span class="mark">✓</span><div><b>Kitchen display</b> — live tickets with elapsed time</div></div>
+        <div class="feature"><span class="mark">✓</span><div><b>Status flow</b> — placed → preparing → ready, one tap each</div></div>
+        <div class="feature"><span class="mark">✓</span><div><b>Safe cancel</b> — confirmation step plus a required reason</div></div>
+        <div class="feature"><span class="mark">✓</span><div><b>Auto-refresh</b> — no manual reload, ever</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <span class="tag">Catalogue &amp; stock</span>
+      <div class="feature-list">
+        <div class="feature"><span class="mark">✓</span><div><b>Menu manager</b> — categories, items, prices, images, availability</div></div>
+        <div class="feature"><span class="mark">✓</span><div><b>Inventory</b> — units, thresholds, low-stock alerts</div></div>
+        <div class="feature"><span class="mark">✓</span><div><b>Consumption tracking</b> against sales</div></div>
+        <div class="feature"><span class="mark">✓</span><div><b>Customer page &amp; branding</b> — banner, logo, colour, theme, announcement, hours, social links</div></div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Money &amp; insight</h3>
+  <div class="grid grid-3">
+    <div class="card">
+      <span class="tag">Billing</span>
+      <div class="feature-list">
+        <div class="feature"><span class="mark">✓</span><div>GST-ready tax config &amp; GSTIN</div></div>
+        <div class="feature"><span class="mark">✓</span><div>Tax summary &amp; revenue ledger</div></div>
+        <div class="feature"><span class="mark">✓</span><div>CSV export for your accountant</div></div>
+        <div class="feature"><span class="mark">✓</span><div>Refunds recorded with reasons</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <span class="tag">Analytics</span>
+      <div class="feature-list">
+        <div class="feature"><span class="mark">✓</span><div>Live KPIs: sales, orders, average ticket</div></div>
+        <div class="feature"><span class="mark">✓</span><div>Revenue trend &amp; peak-hour charts</div></div>
+        <div class="feature"><span class="mark">✓</span><div>Best-selling items &amp; category mix</div></div>
+        <div class="feature"><span class="mark">✓</span><div>Table-level performance</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <span class="tag">Team</span>
+      <div class="feature-list">
+        <div class="feature"><span class="mark">✓</span><div>Roles: Owner, Manager, Cashier, Kitchen, Inventory</div></div>
+        <div class="feature"><span class="mark">✓</span><div>Server-enforced screen &amp; action limits</div></div>
+        <div class="feature"><span class="mark">✓</span><div>Full audit trail of who did what</div></div>
+        <div class="feature"><span class="mark">✓</span><div>Guest message inbox with new counts</div></div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Platform</h3>
+  <div class="grid grid-3">
+    <div class="card">
+      <span class="tag">Multi-store</span>
+      <div class="feature-list">
+        <div class="feature"><span class="mark">✓</span><div>Switch between restaurants from the top bar</div></div>
+        <div class="feature"><span class="mark">✓</span><div>Separate data vault per outlet</div></div>
+        <div class="feature"><span class="mark">✓</span><div>Add a new store without a new login</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <span class="tag">Reliability</span>
+      <div class="feature-list">
+        <div class="feature"><span class="mark">✓</span><div>Automatic persistence with retry on failure</div></div>
+        <div class="feature"><span class="mark">✓</span><div>Point-in-time backups &amp; restart recovery</div></div>
+        <div class="feature"><span class="mark">✓</span><div>Typed, confirmed operational reset (billing kept)</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <span class="tag">Security</span>
+      <div class="feature-list">
+        <div class="feature"><span class="mark">✓</span><div>Strict tenant isolation on every request</div></div>
+        <div class="feature"><span class="mark">✓</span><div>Maintainable errors — no PII, no stack traces</div></div>
+        <div class="feature"><span class="mark">✓</span><div>HSTS, CSP, rate limiting, masked payment refs</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROOF ============ -->
+<section id="proof">
+  <h2><span class="num">4</span> Proof, not promises</h2>
+  <p class="section-intro">Every release ships only after an automated suite goes green and live security probes against production pass.</p>
+
+  <div class="grid grid-4">
+    <div class="card">
+      <span class="tag">Suite</span>
+      <h4>500+ checks</h4>
+      <p style="font-size:14.5px;color:var(--ink-2)">Database, pricing, auth, JWT, security, onboarding, billing, order lifecycle, guest QR and persistence — <b>0 failures</b>.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Live probes</span>
+      <h4>24 / 24 passed</h4>
+      <p style="font-size:14.5px;color:var(--ink-2)">Run against the production site: cross-tenant, unauthorised, error-leak and header checks all pass.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Isolation</span>
+      <h4>Zero data mixups</h4>
+      <p style="font-size:14.5px;color:var(--ink-2)">Forged IDs and edited links return 401/403/404 — no response ever contains another restaurant's rows.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Diagnostics</span>
+      <h4>Incident IDs</h4>
+      <p style="font-size:14.5px;color:var(--ink-2)">Every handled failure carries an ID (<code>srv-…</code> / <code>ui-…</code>) you can quote to support — safe to share, leaks nothing.</p>
+    </div>
+  </div>
+
+  <div class="callout"><strong>In plain words:</strong> if the system ever hiccups, you will see a maintenance notice that says your data is safe — not a crash screen, not someone else's details, nothing that makes a guest suspect the restaurant.</div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section id="pricing">
+  <h2><span class="num">5</span> Getting started</h2>
+  <div class="steps">
+    <div class="step">
+      <h4>Open restrauntos.shop and sign up</h4>
+      <p>Ten minutes of setup — tax, tables, menu, QR codes. Skip anything; change everything later.</p>
+    </div>
+    <div class="step">
+      <h4>Pick a plan, pay your way</h4>
+      <p>Card/UPI gateway for instant activation, or a manual QR transfer verified by our team within 24 hours. See the <a href="guide.html#payments">payment flow diagram</a>.</p>
+    </div>
+    <div class="step">
+      <h4>Print the QR codes and go live</h4>
+      <p>First order usually lands the same day. Full walkthroughs live in the <a href="guide.html">Visual E-Guide</a>; every button is documented in the <a href="manual.html">Owner Manual</a>.</p>
+    </div>
+  </div>
+
+  <div class="grid grid-3" style="margin-top:22px">
+    <a class="doc-card" href="manual.html">
+      <span class="icon">📘</span>
+      <h3>Owner Manual</h3>
+      <p>Every screen and setting, documented.</p>
+      <span class="go">Read →</span>
+    </a>
+    <a class="doc-card" href="guide.html">
+      <span class="icon">🧭</span>
+      <h3>Visual E-Guide</h3>
+      <p>Six walkthroughs with real flow diagrams.</p>
+      <span class="go">Read →</span>
+    </a>
+    <a class="doc-card" href="index.html">
+      <span class="icon">📚</span>
+      <h3>Documentation Centre</h3>
+      <p>All documents in one place.</p>
+      <span class="go">Open →</span>
+    </a>
+  </div>
+</section>
+
+</div>
+</main>
+
+<footer class="doc-footer">
+  <div class="wrap">
+    <span>© 2026 RestaurantOS · Product Overview</span>
+    <span><a href="https://restrauntos.shop">restrauntos.shop</a> · <a href="manual.html">Manual</a> · <a href="guide.html">E-Guide</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

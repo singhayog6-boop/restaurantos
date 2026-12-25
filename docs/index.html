@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>RestaurantOS — Documentation Centre</title>
+<meta name="description" content="Owner manual, visual e-guide and product overview for RestaurantOS — QR ordering, POS, kitchen display and GST-ready billing for restaurants." />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="doc-header">
+  <div class="wrap">
+    <p class="kicker">RestaurantOS · Documentation Centre</p>
+    <h1>Everything you need to run your restaurant on RestaurantOS</h1>
+    <p class="lede">Three documents, one place: a complete owner <b>manual</b>, a visual <b>e-guide</b> that walks you through every flow with real diagrams, and a <b>product overview</b> that explains the problem we solve, how we solve it, and every feature you get.</p>
+    <div class="meta">
+      <span class="pill">Version 5.9 · November 2026</span>
+      <span class="pill neutral">restrauntos.shop</span>
+      <span class="pill neutral">Read time: ~25 min</span>
+    </div>
+  </div>
+</header>
+
+<nav class="subnav no-print">
+  <div class="wrap">
+    <a href="#documents">Documents</a>
+    <a href="#start">Quick start</a>
+    <a href="#promise">Our promise</a>
+    <a href="manual.html">Open Manual →</a>
+    <a href="guide.html">Open E-Guide →</a>
+    <a href="advert.html">Open Product Overview →</a>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap">
+
+    <section id="documents">
+      <h2><span class="num">1</span> The three documents</h2>
+      <p class="section-intro">Pick the one that matches what you need right now. All three are shareable by link and downloadable as PDF.</p>
+      <div class="grid grid-3">
+        <a class="doc-card" href="manual.html">
+          <span class="icon">📘</span>
+          <h3>Owner Manual</h3>
+          <p>The complete reference: every screen, every button, every setting — dashboard, menu, POS, kitchen display, QR codes, orders, inventory, staff roles, reports, billing and the super-admin console.</p>
+          <span class="go">Open the manual →</span>
+        </a>
+        <a class="doc-card" href="guide.html">
+          <span class="icon">🧭</span>
+          <h3>Visual E-Guide</h3>
+          <p>Learn by doing. Step-by-step walkthroughs of setup, QR ordering, POS-to-kitchen flow, payments and reports — each one illustrated with a real flow diagram of how data moves.</p>
+          <span class="go">Open the e-guide →</span>
+        </a>
+        <a class="doc-card" href="advert.html">
+          <span class="icon">📣</span>
+          <h3>Product Overview</h3>
+          <p>Why RestaurantOS exists: the daily problems restaurants face, the solution we built, and the full feature list — written for owners who want the short version first.</p>
+          <span class="go">Open the overview →</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="start">
+      <h2><span class="num">2</span> Quick start — live in 10 minutes</h2>
+      <p class="section-intro">New here? Do these five things and your restaurant is taking QR orders today.</p>
+      <div class="steps">
+        <div class="step">
+          <h4>Create your account</h4>
+          <p>Go to <b>restrauntos.shop</b> → <b>Sign up / Sign in</b>. Verify your email and you land on the onboarding wizard.</p>
+        </div>
+        <div class="step">
+          <h4>Complete the 4-step setup wizard</h4>
+          <p>Tax &amp; currencies → Floor &amp; tables → Menu catalog → QR launch. Each step is optional-skip, and you can change everything later.</p>
+        </div>
+        <div class="step">
+          <h4>Pick a plan and pay</h4>
+          <p>Choose a plan, then pay by gateway or by QR/UPI. With QR/UPI you submit the transaction reference and the platform admin verifies it — usually within the 24-hour review window.</p>
+        </div>
+        <div class="step">
+          <h4>Print and place your table QR codes</h4>
+          <p>Open <b>QR Codes</b> in the dashboard, download a code per table, and put it on the table. Guests scan → see only your menu → order.</p>
+        </div>
+        <div class="step">
+          <h4>Watch orders arrive in POS and Kitchen</h4>
+          <p>New guest orders appear in the <b>POS</b> terminal and on the <b>Kitchen</b> display at the same moment. Start cooking, mark ready, settle the bill — done.</p>
+        </div>
+      </div>
+      <div class="callout">
+        <strong>Prefer a guided tour?</strong> The <a href="guide.html">visual e-guide</a> walks through every one of these steps with a diagram of what happens behind the scenes.
+      </div>
+    </section>
+
+    <section id="promise">
+      <h2><span class="num">3</span> What every restaurant gets</h2>
+      <p class="section-intro">The four promises the platform is built around — and verified by an automated test suite that runs before every release.</p>
+      <div class="grid grid-4">
+        <div class="card">
+          <span class="tag">Isolation</span>
+          <h4>One restaurant, one vault</h4>
+          <p style="font-size:14.5px;color:var(--ink-2)">Every request is checked against your session's restaurant. Changing IDs, links or domains can never reach another restaurant's data.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Honest errors</span>
+          <h4>No scary crash pages</h4>
+          <p style="font-size:14.5px;color:var(--ink-2)">If something fails, you see a calm maintenance message with an incident ID — never a stack trace, never someone else's data, never a page that looks like fraud.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Privacy</span>
+          <h4>Zero personal-data leaks</h4>
+          <p style="font-size:14.5px;color:var(--ink-2)">Payment references are masked to the last four characters for owners. Emails, tokens and passwords never appear in responses or logs sent to the browser.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Proof</span>
+          <h4>500+ automated checks</h4>
+          <p style="font-size:14.5px;color:var(--ink-2)">Database, pricing, authorisation, JWT, security, onboarding, billing, order lifecycle and guest-QR suites — all green before a release ships.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="num">4</span> Need something specific?</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>If you want to…</th><th>Go to</th></tr></thead>
+          <tbody>
+            <tr><td>Look up what a button or setting does</td><td><a href="manual.html#screens">Manual → screen reference</a></td></tr>
+            <tr><td>Understand how an order travels from table to kitchen</td><td><a href="guide.html#order-flow">E-Guide → order lifecycle diagram</a></td></tr>
+            <tr><td>Set up tables, menu and QR codes for the first time</td><td><a href="guide.html#setup">E-Guide → first-time setup</a></td></tr>
+            <tr><td>Know how payments and plan activation work</td><td><a href="guide.html#payments">E-Guide → payment verification</a></td></tr>
+            <tr><td>See the security model in one picture</td><td><a href="guide.html#security">E-Guide → security architecture</a></td></tr>
+            <tr><td>Explain the product to a friend or investor</td><td><a href="advert.html">Product overview → problem, solution, features</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="pdfs" class="no-print">
+      <h2><span class="num">↓</span> Download as PDF</h2>
+      <p class="section-intro">Prefer a file to forward on WhatsApp, attach to an email or print? Every document is also available as a PDF.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Document</th><th>What it covers</th><th>Download</th></tr></thead>
+          <tbody>
+            <tr><td><b>Owner Manual</b></td><td>All 20 sections — every screen, setting and role</td><td><a href="pdf/RestaurantOS-Owner-Manual.pdf">Download PDF</a></td></tr>
+            <tr><td><b>Visual E-Guide</b></td><td>6 walkthroughs with 6 real flow diagrams</td><td><a href="pdf/RestaurantOS-Visual-E-Guide.pdf">Download PDF</a></td></tr>
+            <tr><td><b>Product Overview</b></td><td>Problem → solution → features</td><td><a href="pdf/RestaurantOS-Product-Overview.pdf">Download PDF</a></td></tr>
+            <tr><td><b>Documentation Centre</b></td><td>This page — the index of everything</td><td><a href="pdf/RestaurantOS-Documentation-Centre.pdf">Download PDF</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="doc-footer">
+  <div class="wrap">
+    <span>© 2026 RestaurantOS · Hospitality platform</span>
+    <span>Docs: <a href="manual.html">Manual</a> · <a href="guide.html">E-Guide</a> · <a href="advert.html">Overview</a> · <a href="https://restrauntos.shop">restrauntos.shop</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

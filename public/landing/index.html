@@ -1,0 +1,786 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>RestaurantOS â€” orders, bills and tables in one screen</title>
+<meta name="description" content="RestaurantOS runs the counter, the kitchen and the floor. QR ordering, kitchen display, GST bills and staff access in one screen. Built for restaurants in India." />
+<meta name="theme-color" content="#FAF7F2" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="RestaurantOS â€” orders, bills and tables in one screen" />
+<meta property="og:description" content="No more shouting across the kitchen. QR ordering, kitchen display, GST bills and staff access in one screen." />
+<meta property="og:image" content="/og-image.webp" />
+<link rel="icon" href="/favicon.svg" />
+<link rel="stylesheet" href="/fonts/landing-fonts.css" />
+<style>
+/* ============================================================
+   RestaurantOS marketing site
+   Palette : warm off-white ground, warm near-black ink, ONE accent (chili red)
+   Fonts   : Fraunces (headings) + DM Sans (body), self-hosted
+   Motion  : 3 only â€” scroll reveal, hover/press feedback, one hero signature
+   ============================================================ */
+
+:root{
+  --bg:#FAF7F2;
+  --paper:#FFFDF9;
+  --ink:#1C1A17;
+  --ink-2:#5B554D;
+  --ink-3:#736C62;
+  --line:#E7E0D4;
+  --line-strong:#D8CFC0;
+  --accent:#C2412D;
+  --accent-dark:#A33424;
+  --accent-tint:#F6E7E2;
+  --ink-tint:#EFE9DF;
+  --radius:14px;
+  --maxw:1180px;
+  --ease:cubic-bezier(0.22,1,0.36,1);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+
+body{
+  margin:0;
+  background-color:var(--bg);
+  /* light paper grain â€” static, no animation */
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+  background-size:200px 200px;
+  color:var(--ink);
+  font-family:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  font-size:17px;
+  line-height:1.6;
+  font-optical-sizing:auto;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+h1,h2,h3,.serif{font-family:'Fraunces',Georgia,'Times New Roman',serif;font-optical-sizing:auto;font-weight:600;letter-spacing:-0.018em;line-height:1.08;margin:0}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+img,svg{display:block}
+button{font:inherit;color:inherit}
+
+.wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:20px}
+@media(min-width:700px){.wrap{padding-inline:32px}}
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+.skip{position:absolute;left:16px;top:-64px;z-index:50;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:14px;font-weight:600;transition:top .18s var(--ease)}
+.skip:focus{top:16px}
+
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+/* ---------- shared bits ---------- */
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--accent)}
+
+.section{padding-block:76px}
+@media(min-width:900px){.section{padding-block:112px}}
+.section--tight{padding-block:64px}
+
+.sec-head{max-width:36ch}
+.sec-head h2{font-size:clamp(2rem,4.6vw,3.15rem);margin-top:16px}
+.sec-head p{margin-top:16px;color:var(--ink-2);font-size:1.05rem;max-width:46ch}
+
+.rule{height:1px;background:var(--line);border:0;margin:0}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-height:50px;padding:0 24px;border-radius:10px;
+  font-size:15.5px;font-weight:600;letter-spacing:-0.005em;
+  border:1px solid transparent;cursor:pointer;
+  transition:background-color .18s var(--ease),color .18s var(--ease),border-color .18s var(--ease),transform .18s var(--ease);
+}
+.btn:active{transform:translateY(1px)}
+.btn--primary{background:var(--accent);color:#FFF9F6}
+.btn--primary:hover{background:var(--accent-dark)}
+.btn--ghost{background:transparent;color:var(--ink);border-color:var(--line-strong)}
+.btn--ghost:hover{background:var(--paper);border-color:var(--ink)}
+.btn--onink{background:var(--accent);color:#FFF9F6}
+.btn--onink:hover{background:#D14C34}
+.btn--outline-light{background:transparent;color:#F5F0E8;border-color:rgba(245,240,232,.32)}
+.btn--outline-light:hover{border-color:#F5F0E8;background:rgba(245,240,232,.07)}
+.btn .arr{transition:transform .18s var(--ease)}
+.btn:hover .arr{transform:translateX(3px)}
+
+.link-under{font-weight:600;border-bottom:1.5px solid var(--accent);padding-bottom:2px;transition:color .18s var(--ease)}
+.link-under:hover{color:var(--accent)}
+
+/* ---------- header ---------- */
+.site-head{position:sticky;top:0;z-index:30;background:rgba(250,247,242,.92);backdrop-filter:saturate(140%) blur(6px);border-bottom:1px solid var(--line)}
+.head-in{display:flex;align-items:center;justify-content:space-between;gap:20px;height:66px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16.5px;letter-spacing:-0.02em}
+.brand .mark{width:26px;height:26px;flex:none;color:var(--accent)}
+.nav{display:none;gap:28px;font-size:14.5px;font-weight:500;color:var(--ink-2)}
+.nav a{transition:color .18s var(--ease)}
+.nav a:hover{color:var(--ink)}
+.head-cta{display:flex;align-items:center;gap:10px}
+.head-cta .btn{min-height:44px;padding:0 16px;font-size:14px}
+.head-cta .btn--ghost{display:none}
+@media(min-width:900px){
+  .nav{display:flex}
+  .head-cta .btn--ghost{display:inline-flex}
+}
+
+/* ---------- hero ---------- */
+.hero{padding-top:56px;padding-bottom:76px}
+@media(min-width:900px){.hero{padding-top:84px;padding-bottom:112px}}
+.hero-grid{display:grid;gap:52px}
+@media(min-width:980px){.hero-grid{grid-template-columns:1.02fr .98fr;gap:64px;align-items:center}}
+
+.hero h1{font-size:clamp(2.5rem,6.6vw,4.5rem);line-height:1.02;letter-spacing:-0.03em;margin-top:22px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero-sub{margin-top:22px;font-size:clamp(1.03rem,1.7vw,1.16rem);color:var(--ink-2);max-width:44ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero-note{margin-top:18px;font-size:13.5px;color:var(--ink-3);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.hero-note span{display:inline-flex;align-items:center;gap:7px}
+.hero-note span::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--accent);opacity:.75}
+.hero-note span:first-child::before{display:none}
+
+/* ---------- signature moment : kitchen chit rail ---------- */
+.rail{position:relative;padding-top:26px}
+@media(min-width:980px){.rail{padding-top:30px}}
+
+.chit{
+  background:var(--paper);
+  border:1px solid var(--line-strong);
+  border-radius:12px;
+  padding:18px 20px 16px;
+  box-shadow:0 1px 2px rgba(28,26,23,.05), 0 22px 40px -30px rgba(28,26,23,.5);
+}
+.chit--back{
+  position:absolute;top:0;left:22px;right:22px;
+  opacity:.45;z-index:1;pointer-events:none;
+  padding-bottom:34px;
+}
+.chit-slot{position:relative;z-index:2}
+
+.chit__top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.chit__no{font-family:'Fraunces',serif;font-size:1.3rem;font-weight:600;letter-spacing:-0.02em}
+.chit__meta{font-size:12.5px;color:var(--ink-3);font-weight:500;letter-spacing:.02em}
+.chit__rule{height:0;border-top:1.5px dashed var(--line-strong);margin:14px 0}
+.chit__items li{display:flex;align-items:baseline;gap:10px;padding:5px 0;font-size:15px}
+.chit__items .qty{color:var(--accent);font-weight:700;min-width:26px;font-variant-numeric:tabular-nums}
+.chit__items .nm{flex:1}
+.chit__items .pr{font-variant-numeric:tabular-nums;color:var(--ink-2);font-weight:500}
+.chit__total{display:flex;align-items:baseline;justify-content:space-between;font-size:16px;font-weight:700}
+.chit__total .amt{font-variant-numeric:tabular-nums;font-family:'Fraunces',serif;font-size:1.25rem}
+.chit__foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding-top:13px;border-top:1px solid var(--line)}
+.chit__eta{font-size:12.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+
+.chip{
+  display:inline-flex;align-items:center;gap:6px;
+  border:1px solid var(--line-strong);border-radius:999px;
+  padding:5px 11px;font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--ink-2);background:transparent;
+  transition:background-color .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease);
+}
+.chip svg{width:12px;height:12px;opacity:0;transition:opacity .2s var(--ease)}
+.chip.is-ready{background:var(--accent);border-color:var(--accent);color:#FFF9F6}
+.chip.is-ready svg{opacity:1}
+
+/* the new chit slides in once, then holds still */
+.chit--new{opacity:0;transform:translateY(18px);transition:opacity .38s var(--ease),transform .38s var(--ease)}
+.chit--new.in{opacity:1;transform:translateY(0)}
+
+.rail-cap{display:flex;align-items:center;gap:9px;margin-top:16px;font-size:12.5px;color:var(--ink-3);padding-left:22px}
+.rail-cap::before{content:"";width:16px;height:1px;background:var(--line-strong)}
+
+/* ---------- problem ---------- */
+.problem-grid{display:grid;gap:36px}
+@media(min-width:900px){.problem-grid{grid-template-columns:.82fr 1.18fr;gap:64px}}
+.problems li{padding:22px 0;border-top:1px solid var(--line);font-size:clamp(1.02rem,1.6vw,1.14rem);line-height:1.55;color:var(--ink);display:flex;gap:16px}
+.problems li:last-child{border-bottom:1px solid var(--line)}
+.problems .n{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.1em;padding-top:7px;flex:none;font-variant-numeric:tabular-nums}
+.problems b{font-weight:600}
+
+/* ---------- what it does ---------- */
+.block{display:grid;gap:30px;align-items:center}
+@media(min-width:940px){
+  .block{gap:56px}
+  .block--a{grid-template-columns:.86fr 1.14fr}
+  .block--c{grid-template-columns:1.14fr .86fr}
+}
+.block + .block{margin-top:64px}
+@media(min-width:940px){.block + .block{margin-top:88px}}
+.block h3{font-size:clamp(1.5rem,3vw,2.05rem);margin-bottom:14px}
+.block p{color:var(--ink-2);max-width:44ch}
+.block .ticks{margin-top:20px;display:grid;gap:10px}
+.block .ticks li{display:flex;gap:11px;font-size:15px;color:var(--ink-2);align-items:flex-start}
+.block .ticks svg{width:16px;height:16px;color:var(--accent);flex:none;margin-top:4px}
+
+.pair{display:grid;gap:30px;margin-top:64px}
+@media(min-width:940px){.pair{grid-template-columns:1fr 1fr;gap:40px;margin-top:88px}}
+.pair h3{font-size:clamp(1.35rem,2.4vw,1.7rem);margin-bottom:8px}
+.pair p{color:var(--ink-2);font-size:15.5px;max-width:40ch}
+.pair .copy{margin-bottom:20px}
+
+/* --- generic UI mockup chrome --- */
+.ui{
+  background:var(--paper);
+  border:1px solid var(--line-strong);
+  border-radius:var(--radius);
+  overflow:hidden;
+  box-shadow:0 1px 2px rgba(28,26,23,.05), 0 26px 46px -36px rgba(28,26,23,.55);
+}
+.ui__bar{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);background:#FCF9F4}
+.ui__title{font-size:13px;font-weight:700;letter-spacing:-0.01em}
+.ui__live{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.ui__live::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.ui__body{padding:8px 8px 12px}
+
+.order{display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:center;padding:13px 12px;border-radius:9px}
+.order + .order{border-top:1px solid var(--line)}
+.order__id{font-family:'Fraunces',serif;font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
+.order__where{font-size:14px;font-weight:500}
+.order__sub{grid-column:2;font-size:12.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.order__amt{grid-row:1;grid-column:3;font-weight:600;font-size:14.5px;font-variant-numeric:tabular-nums;text-align:right}
+.pill{grid-row:2;grid-column:3;justify-self:end;font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:4px 9px;border-radius:999px;border:1px solid var(--line-strong);color:var(--ink-2);white-space:nowrap}
+.pill--live{background:var(--accent);border-color:var(--accent);color:#FFF9F6}
+.pill--done{background:var(--ink-tint);border-color:var(--ink-tint);color:var(--ink-2)}
+
+.menu-row{display:flex;align-items:center;gap:14px;padding:14px 16px}
+.menu-row + .menu-row{border-top:1px solid var(--line)}
+.menu-thumb{width:52px;height:52px;border-radius:9px;flex:none;background:var(--ink-tint);display:grid;place-items:center;color:var(--ink-3)}
+.menu-thumb svg{width:22px;height:22px}
+.menu-main{min-width:0;flex:1}
+.menu-name{font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px}
+.veg{width:13px;height:13px;border:1.5px solid var(--ink);border-radius:3px;display:grid;place-items:center;flex:none}
+.veg::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--ink)}
+.veg--non{border-color:var(--accent)}
+.veg--non::after{background:var(--accent)}
+.menu-meta{font-size:12.5px;color:var(--ink-3);margin-top:2px;font-variant-numeric:tabular-nums}
+.menu-price{font-weight:600;font-size:15px;font-variant-numeric:tabular-nums;flex:none}
+.switch{width:38px;height:22px;border-radius:999px;background:var(--accent);position:relative;flex:none}
+.switch::after{content:"";position:absolute;top:3px;right:3px;width:16px;height:16px;border-radius:50%;background:#FFF9F6}
+
+.tables{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;padding:16px}
+.tbl{aspect-ratio:1/.86;border:1px solid var(--line-strong);border-radius:9px;display:grid;place-items:center;font-size:12.5px;font-weight:600;background:var(--paper);color:var(--ink-2);font-variant-numeric:tabular-nums}
+.tbl--busy{background:var(--accent-tint);border-color:#EBD3CB;color:var(--accent-dark)}
+.tbl--bill{background:var(--ink-tint);border-color:var(--ink-tint);color:var(--ink)}
+.tables-legend{display:flex;flex-wrap:wrap;gap:14px;padding:0 16px 16px;font-size:11.5px;color:var(--ink-3)}
+.tables-legend span{display:inline-flex;align-items:center;gap:6px}
+.tables-legend i{width:9px;height:9px;border-radius:3px;border:1px solid var(--line-strong);background:var(--paper);display:inline-block}
+.tables-legend .l-busy{background:var(--accent-tint);border-color:#EBD3CB}
+.tables-legend .l-bill{background:var(--ink-tint);border-color:var(--ink-tint)}
+
+.receipt{padding:18px 20px 20px;font-size:14.5px}
+.receipt__head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding-bottom:14px;border-bottom:1.5px dashed var(--line-strong)}
+.receipt__head strong{font-family:'Fraunces',serif;font-size:1.05rem;font-weight:600}
+.receipt__head span{font-size:12.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.receipt__line{display:flex;justify-content:space-between;gap:12px;padding:8px 0;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.receipt__line--total{border-top:1.5px dashed var(--line-strong);margin-top:8px;padding-top:14px;color:var(--ink);font-weight:700;font-size:16px;align-items:baseline}
+.receipt__line--total .v{font-family:'Fraunces',serif;font-size:1.4rem;font-weight:600}
+.receipt__paid{margin-top:14px;display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--accent);letter-spacing:.05em;text-transform:uppercase}
+.receipt__paid svg{width:14px;height:14px}
+
+/* ---------- how it works ---------- */
+.steps{border-top:1px solid var(--line);margin-top:44px}
+.step{display:grid;gap:8px 28px;padding:30px 0;border-bottom:1px solid var(--line)}
+@media(min-width:900px){.step{grid-template-columns:110px .9fr 1.1fr;align-items:start;padding:36px 0}}
+.step__n{font-family:'Fraunces',serif;font-size:clamp(2.4rem,5vw,3.2rem);font-weight:600;color:var(--accent);line-height:1;letter-spacing:-0.03em;font-variant-numeric:tabular-nums}
+.step h3{font-size:clamp(1.3rem,2.4vw,1.6rem)}
+.step p{color:var(--ink-2);font-size:15.5px;max-width:48ch}
+
+/* ---------- pricing ---------- */
+.plans{display:grid;gap:22px;margin-top:44px}
+@media(min-width:940px){.plans{grid-template-columns:repeat(3,1fr);gap:24px;align-items:start}}
+.plan{background:var(--paper);border:1px solid var(--line-strong);border-radius:var(--radius);padding:26px 24px 28px;display:flex;flex-direction:column;min-height:100%}
+.plan--hot{border:1.5px solid var(--accent);box-shadow:0 26px 46px -34px rgba(194,65,45,.55);position:relative}
+.plan__tag{position:absolute;top:-12px;left:24px;background:var(--accent);color:#FFF9F6;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 11px;border-radius:999px}
+.plan__name{font-family:'Fraunces',serif;font-size:1.35rem;font-weight:600}
+.plan__for{font-size:13.5px;color:var(--ink-3);margin-top:5px;min-height:40px}
+.plan__price{display:flex;align-items:baseline;gap:6px;margin-top:18px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.plan__price .cur{font-size:1.1rem;font-weight:600;color:var(--ink-2)}
+.plan__price .num{font-family:'Fraunces',serif;font-size:3rem;font-weight:600;letter-spacing:-0.035em;line-height:1;font-variant-numeric:tabular-nums}
+.plan__price .per{font-size:13.5px;color:var(--ink-3)}
+.plan__list{display:grid;gap:11px;margin-top:20px;font-size:14.5px;color:var(--ink-2)}
+.plan__list li{display:flex;gap:10px;align-items:flex-start}
+.plan__list svg{width:15px;height:15px;color:var(--accent);flex:none;margin-top:4px}
+.plan .btn{margin-top:26px;width:100%}
+.plans-note{margin-top:24px;font-size:14px;color:var(--ink-3);display:flex;flex-wrap:wrap;gap:8px 22px}
+.plans-note span{display:inline-flex;gap:8px;align-items:center}
+.plans-note span::before{content:"";width:5px;height:5px;background:var(--accent);border-radius:50%;opacity:.7}
+
+/* ---------- faq ---------- */
+.faq-grid{display:grid;gap:32px}
+@media(min-width:900px){.faq-grid{grid-template-columns:.72fr 1.28fr;gap:64px}}
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:20px;
+  padding:22px 0;cursor:pointer;list-style:none;
+  font-size:clamp(1rem,1.7vw,1.12rem);font-weight:600;letter-spacing:-0.01em;
+  transition:color .18s var(--ease);
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:hover{color:var(--accent)}
+.faq summary .ic{position:relative;width:16px;height:16px;flex:none;margin-top:5px}
+.faq summary .ic::before,.faq summary .ic::after{content:"";position:absolute;background:var(--accent);border-radius:2px}
+.faq summary .ic::before{top:7px;left:0;width:16px;height:2px}
+.faq summary .ic::after{top:0;left:7px;width:2px;height:16px;transition:transform .2s var(--ease),opacity .2s var(--ease)}
+.faq details[open] summary .ic::after{transform:scaleY(0);opacity:0}
+.faq .ans{padding:0 44px 24px 0;color:var(--ink-2);font-size:15.5px;max-width:62ch}
+
+/* ---------- final cta + footer ---------- */
+.band{background:var(--ink);color:#F5F0E8}
+.cta{padding-block:78px;text-align:left}
+@media(min-width:900px){.cta{padding-block:104px}}
+.cta h2{font-size:clamp(2.1rem,5vw,3.4rem);max-width:20ch;color:#FBF7F1}
+.cta p{margin-top:18px;color:rgba(245,240,232,.72);max-width:48ch;font-size:1.05rem}
+.cta-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+
+.foot{border-top:1px solid rgba(245,240,232,.14);padding-block:48px 34px}
+.foot-grid{display:grid;gap:34px}
+@media(min-width:820px){.foot-grid{grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px}}
+.foot .brand{color:#FBF7F1}
+.foot .brand .mark{color:#E0654C}
+.foot-about{margin-top:14px;font-size:14.5px;color:rgba(245,240,232,.62);max-width:34ch}
+.foot h3{font-size:12px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:rgba(245,240,232,.62);margin:0 0 14px;font-family:'DM Sans',sans-serif}
+.foot ul{display:grid;gap:11px;font-size:14.5px}
+.foot ul a{color:rgba(245,240,232,.78);transition:color .18s var(--ease)}
+.foot ul a:hover{color:#FBF7F1}
+.foot-base{margin-top:42px;padding-top:22px;border-top:1px solid rgba(245,240,232,.14);display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-between;font-size:13px;color:rgba(245,240,232,.5)}
+
+/* ---------- motion : scroll reveal (once) ---------- */
+.reveal{opacity:0;transform:translateY(10px);transition:opacity .3s var(--ease),transform .3s var(--ease)}
+.reveal.in{opacity:1;transform:translateY(0)}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .chit--new{opacity:1;transform:none;transition:none}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-property:background-color,color,border-color,opacity!important}
+  .btn:active{transform:none}
+  .btn:hover .arr{transform:none}
+}
+</style>
+<noscript><style>.reveal{opacity:1;transform:none}.chit--new{opacity:1;transform:none}</style></noscript>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="/" aria-label="RestaurantOS home">
+      <svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 3v7a3 3 0 0 0 3 3v8"/><path d="M7 3v6"/><path d="M10 3v6"/>
+        <path d="M17.5 3c-1.4 1.6-2 3.6-2 5.5 0 1.6.7 2.6 2 3v9"/>
+      </svg>
+      RestaurantOS
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#product">What it does</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="head-cta">
+      <a class="btn btn--ghost js-signup" href="/#/auth">Sign in</a>
+      <a class="btn btn--primary js-signup" href="/#/auth">Start free</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ 1. HERO ============ -->
+  <section class="hero wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Restaurant operating system</span>
+        <h1>Orders, bills and tables in <em>one screen.</em></h1>
+        <p class="hero-sub">No more shouting across the kitchen. The guest scans, the order lands on the kitchen screen, the bill prints with the right tax.</p>
+        <div class="hero-actions">
+          <a class="btn btn--primary js-signup" href="/#/auth">
+            Start free
+            <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="#pricing">See pricing</a>
+        </div>
+        <p class="hero-note">
+          <span>14 days free</span><span>No card needed</span><span>Zero commission on orders</span>
+        </p>
+      </div>
+
+      <figure class="rail" aria-label="Kitchen ticket: a new order from table 7 arrives and is marked ready">
+        <div class="chit chit--back" aria-hidden="true">
+          <div class="chit__top"><span class="chit__no">#1041</span><span class="chit__meta">Table 3 Â· Dine-in</span></div>
+          <div class="chit__rule"></div>
+          <ul class="chit__items">
+            <li><span class="qty">1Ã—</span><span class="nm">Dal Makhani</span><span class="pr">â‚¹260</span></li>
+            <li><span class="qty">4Ã—</span><span class="nm">Butter Naan</span><span class="pr">â‚¹160</span></li>
+          </ul>
+          <div class="chit__rule"></div>
+          <div class="chit__total"><span>Total</span><span class="amt">â‚¹420</span></div>
+        </div>
+
+        <div class="chit-slot">
+          <div class="chit chit--new" id="newChit">
+            <div class="chit__top"><span class="chit__no">#1042</span><span class="chit__meta">Table 7 Â· Dine-in</span></div>
+            <div class="chit__rule"></div>
+            <ul class="chit__items">
+              <li><span class="qty">2Ã—</span><span class="nm">Paneer Tikka</span><span class="pr">â‚¹360</span></li>
+              <li><span class="qty">1Ã—</span><span class="nm">Butter Chicken</span><span class="pr">â‚¹420</span></li>
+              <li><span class="qty">2Ã—</span><span class="nm">Lachha Paratha</span><span class="pr">â‚¹120</span></li>
+            </ul>
+            <div class="chit__rule"></div>
+            <div class="chit__total"><span>Total</span><span class="amt">â‚¹900</span></div>
+            <div class="chit__foot">
+              <span class="chip" id="chitStatus">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span id="chitStatusText">Cooking</span>
+              </span>
+              <span class="chit__eta">Ready in 8 min</span>
+            </div>
+          </div>
+        </div>
+
+        <figcaption class="rail-cap">Kitchen display Â· live ticket</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ 2. THE PROBLEM ============ -->
+  <section class="section wrap" id="problem">
+    <div class="problem-grid reveal">
+      <div class="sec-head">
+        <span class="eyebrow">The problem</span>
+        <h2>How restaurants actually run today.</h2>
+        <p>Four things every owner tells us on the first call.</p>
+      </div>
+      <ul class="problems">
+        <li><span class="n">01</span><span>The order comes on WhatsApp. Someone copies it onto a slip. <b>The slip goes missing.</b></span></li>
+        <li><span class="n">02</span><span>The bill is written by hand, so the GST total at the end of the month is <b>a guess, not a number.</b></span></li>
+        <li><span class="n">03</span><span>Table 7 waits twenty minutes because <b>nobody saw the ticket.</b></span></li>
+        <li><span class="n">04</span><span>At midnight you know the day was busy. <b>You don't know what it earned.</b></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <hr class="rule wrap" />
+
+  <!-- ============ 3. WHAT IT DOES ============ -->
+  <section class="section wrap" id="product">
+    <div class="sec-head reveal">
+      <span class="eyebrow">What it does</span>
+      <h2>Five jobs. One screen.</h2>
+      <p>Not a dashboard you have to learn. The same four screens your counter already runs on â€” just in one place.</p>
+    </div>
+
+    <!-- Orders -->
+    <div class="block block--a reveal" style="margin-top:56px">
+      <div>
+        <h3>Every order, in the order it arrived.</h3>
+        <p>Counter, QR and takeaway land in the same list. Tap once to move it to the kitchen, tap again when it is served.</p>
+        <ul class="ticks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Table number and order source on every line</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Nothing is deleted â€” cancelled orders stay on record</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Refunds and reprint from the same row</li>
+        </ul>
+      </div>
+      <div class="ui">
+        <div class="ui__bar">
+          <span class="ui__title">Orders</span>
+          <span class="ui__live">Live</span>
+        </div>
+        <div class="ui__body">
+          <div class="order">
+            <span class="order__id">#1042</span><span class="order__where">Table 7</span><span class="order__amt">â‚¹900</span>
+            <span class="order__sub">QR Â· 3 items Â· 8:41 pm</span><span class="pill pill--live">Cooking</span>
+          </div>
+          <div class="order">
+            <span class="order__id">#1041</span><span class="order__where">Table 3</span><span class="order__amt">â‚¹420</span>
+            <span class="order__sub">Counter Â· 2 items Â· 8:36 pm</span><span class="pill">Ready</span>
+          </div>
+          <div class="order">
+            <span class="order__id">#1040</span><span class="order__where">Takeaway</span><span class="order__amt">â‚¹180</span>
+            <span class="order__sub">QR Â· 1 item Â· 8:29 pm</span><span class="pill pill--done">Served</span>
+          </div>
+          <div class="order">
+            <span class="order__id">#1039</span><span class="order__where">Table 12</span><span class="order__amt">â‚¹1,640</span>
+            <span class="order__sub">QR Â· 6 items Â· 8:22 pm</span><span class="pill pill--done">Served</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menu + Tables -->
+    <div class="pair reveal">
+      <div class="copy">
+        <h3>Menu you can edit from your phone.</h3>
+        <p>Change a price at 4 pm, it is on the guest's screen before the next table scans. Photos, veg marks, sold-out toggle.</p>
+      </div>
+      <div class="copy">
+        <h3>The floor, at a glance.</h3>
+        <p>Which tables are seated, which are waiting for the bill, which just opened. Nobody has to walk the floor to find out.</p>
+      </div>
+
+      <div class="ui">
+        <div class="ui__bar"><span class="ui__title">Menu</span><span class="ui__live" style="color:var(--ink-3)">47 items</span></div>
+        <div class="menu-row">
+          <span class="menu-thumb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v7a3 3 0 0 0 3 3v8"/><path d="M7 3v6"/><path d="M10 3v6"/><path d="M17.5 3c-1.4 1.6-2 3.6-2 5.5 0 1.6.7 2.6 2 3v9"/></svg></span>
+          <span class="menu-main">
+            <span class="menu-name"><i class="veg" aria-hidden="true"></i>Paneer Tikka</span>
+            <span class="menu-meta">Starters Â· 8 pieces Â· ready in 8 min</span>
+          </span>
+          <span class="menu-price">â‚¹180</span>
+          <span class="switch" role="img" aria-label="Available"></span>
+        </div>
+        <div class="menu-row">
+          <span class="menu-thumb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v7a3 3 0 0 0 3 3v8"/><path d="M7 3v6"/><path d="M10 3v6"/><path d="M17.5 3c-1.4 1.6-2 3.6-2 5.5 0 1.6.7 2.6 2 3v9"/></svg></span>
+          <span class="menu-main">
+            <span class="menu-name"><i class="veg veg--non" aria-hidden="true"></i>Butter Chicken</span>
+            <span class="menu-meta">Mains Â· half portion Â· ready in 14 min</span>
+          </span>
+          <span class="menu-price">â‚¹420</span>
+          <span class="switch" role="img" aria-label="Available"></span>
+        </div>
+        <div class="menu-row">
+          <span class="menu-thumb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v7a3 3 0 0 0 3 3v8"/><path d="M7 3v6"/><path d="M10 3v6"/><path d="M17.5 3c-1.4 1.6-2 3.6-2 5.5 0 1.6.7 2.6 2 3v9"/></svg></span>
+          <span class="menu-main">
+            <span class="menu-name"><i class="veg" aria-hidden="true"></i>Garlic Naan</span>
+            <span class="menu-meta">Breads Â· sold out for tonight</span>
+          </span>
+          <span class="menu-price">â‚¹60</span>
+          <span class="switch" style="background:var(--line-strong)" role="img" aria-label="Not available"></span>
+        </div>
+      </div>
+
+      <div class="ui">
+        <div class="ui__bar"><span class="ui__title">Floor</span><span class="ui__live">8 of 12 seated</span></div>
+        <div class="tables">
+          <span class="tbl">T1</span><span class="tbl tbl--busy">T2</span><span class="tbl">T3</span><span class="tbl tbl--busy">T4</span>
+          <span class="tbl tbl--bill">T5</span><span class="tbl">T6</span><span class="tbl tbl--busy">T7</span><span class="tbl">T8</span>
+          <span class="tbl tbl--busy">T9</span><span class="tbl tbl--bill">T10</span><span class="tbl tbl--busy">T11</span><span class="tbl">T12</span>
+        </div>
+        <div class="tables-legend">
+          <span><i></i>Free</span><span><i class="l-busy"></i>Seated</span><span><i class="l-bill"></i>Waiting for bill</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Billing (reversed asymmetry) -->
+    <div class="block block--c reveal">
+      <div class="ui">
+        <div class="ui__bar"><span class="ui__title">Bill Â· Table 7</span><span class="ui__live" style="color:var(--ink-3)">GSTIN 22ABCDE1234F1Z5</span></div>
+        <div class="receipt">
+          <div class="receipt__head"><strong>Order #1042</strong><span>9 Nov Â· 8:41 pm</span></div>
+          <div class="receipt__line"><span>Subtotal</span><span>â‚¹900.00</span></div>
+          <div class="receipt__line"><span>CGST 2.5%</span><span>â‚¹22.50</span></div>
+          <div class="receipt__line"><span>SGST 2.5%</span><span>â‚¹22.50</span></div>
+          <div class="receipt__line receipt__line--total"><span>Total</span><span class="v">â‚¹945</span></div>
+          <p class="receipt__paid">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            Paid by UPI Â· receipt sent
+          </p>
+        </div>
+      </div>
+      <div>
+        <h3>Bills that add up on their own.</h3>
+        <p>Tax is calculated on every order, so closing time is not a pile of paper and a calculator. Export the day and hand it to your accountant.</p>
+        <ul class="ticks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>CGST, SGST or your own tax rate â€” set once</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Day-end totals by payment method: cash, UPI, card</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>CSV export your CA can open without calling you</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule wrap" />
+
+  <!-- ============ 4. HOW IT WORKS ============ -->
+  <section class="section wrap" id="how">
+    <div class="sec-head reveal">
+      <span class="eyebrow">How it works</span>
+      <h2>Live in an afternoon.</h2>
+      <p>Three steps. No installer, no hardware to buy, no training day.</p>
+    </div>
+
+    <ol class="steps reveal">
+      <li class="step">
+        <span class="step__n" aria-hidden="true">01</span>
+        <h3>Put your menu in</h3>
+        <p>Type the dishes and prices, or send us the list and we will enter it. Photos are optional. The veg mark and the category are not.</p>
+      </li>
+      <li class="step">
+        <span class="step__n" aria-hidden="true">02</span>
+        <h3>Print the table codes</h3>
+        <p>One QR code per table. The guest scans, the menu opens in their browser, they order. Nothing to download, nothing to sign up for.</p>
+      </li>
+      <li class="step">
+        <span class="step__n" aria-hidden="true">03</span>
+        <h3>Watch the screen</h3>
+        <p>Orders arrive on the kitchen display. The bill prints with the right tax. At closing, the day's numbers are already there.</p>
+      </li>
+    </ol>
+  </section>
+
+  <hr class="rule wrap" />
+
+  <!-- ============ 5. PRICING ============ -->
+  <section class="section wrap" id="pricing">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Pricing</span>
+      <h2>One flat price. No cut of your sales.</h2>
+      <p>Priced per outlet, per month. Pick the size that fits â€” you can move up or down any month.</p>
+    </div>
+
+    <div class="plans reveal">
+      <div class="plan">
+        <span class="plan__name">Starter</span>
+        <p class="plan__for">The single-counter place â€” a dhaba, a chai stall, a five-table cafe.</p>
+        <div class="plan__price"><span class="cur">â‚¹</span><span class="num">499</span><span class="per">/ month</span></div>
+        <ul class="plan__list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>QR menu + counter POS</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Up to 5 tables</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>1 staff login</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Daily sales summary</li>
+        </ul>
+        <a class="btn btn--ghost js-signup" href="/#/auth">Start free</a>
+      </div>
+
+      <div class="plan plan--hot">
+        <span class="plan__tag">Most popular</span>
+        <span class="plan__name">Growth</span>
+        <p class="plan__for">A busy dining room with a kitchen that needs its own screen.</p>
+        <div class="plan__price"><span class="cur">â‚¹</span><span class="num">1,499</span><span class="per">/ month</span></div>
+        <ul class="plan__list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Everything in Starter</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Kitchen display with timers</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Unlimited tables and codes</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Inventory with low-stock alerts</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>GST bills + accountant export</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Unlimited staff with roles</li>
+        </ul>
+        <a class="btn btn--primary js-signup" href="/#/auth">Start free</a>
+      </div>
+
+      <div class="plan">
+        <span class="plan__name">Enterprise</span>
+        <p class="plan__for">Two outlets or twenty, running under one owner login.</p>
+        <div class="plan__price"><span class="cur">â‚¹</span><span class="num">4,999</span><span class="per">+ / month</span></div>
+        <ul class="plan__list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Everything in Growth</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Multi-outlet, one login</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Cross-outlet reports</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Set-up call and priority support</li>
+        </ul>
+        <a class="btn btn--ghost js-signup" href="/#/auth">Talk to us</a>
+      </div>
+    </div>
+
+    <p class="plans-note reveal">
+      <span>Yearly billing gets 2 months free</span>
+      <span>Zero commission, always</span>
+      <span>Cancel and export your data any time</span>
+    </p>
+  </section>
+
+  <hr class="rule wrap" />
+
+  <!-- ============ 6. FAQ ============ -->
+  <section class="section wrap" id="faq">
+    <div class="faq-grid reveal">
+      <div class="sec-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>The five questions we always get.</h2>
+      </div>
+
+      <div class="faq">
+        <details open>
+          <summary>Do my customers need to install anything?<span class="ic" aria-hidden="true"></span></summary>
+          <p class="ans">No. They scan the code on the table, the menu opens in their browser, and they order. No app, no signup, no phone number unless they want order updates.</p>
+        </details>
+        <details>
+          <summary>Do you take a commission on my orders?<span class="ic" aria-hidden="true"></span></summary>
+          <p class="ans">Never. You pay a flat monthly price and every rupee on the bill stays yours. This is the whole reason we built it â€” the aggregators take 20% and still own your customer.</p>
+        </details>
+        <details>
+          <summary>Can I run it from my phone?<span class="ic" aria-hidden="true"></span></summary>
+          <p class="ans">Yes. Phone, tablet or laptop, the same screens work. Most owners live on the phone and keep a laptop at the counter for the bill printer.</p>
+        </details>
+        <details>
+          <summary>Does it print GST bills?<span class="ic" aria-hidden="true"></span></summary>
+          <p class="ans">Yes. You set your tax rate once and it is applied to every order. At the end of the month, export the whole period as a CSV your accountant can open.</p>
+        </details>
+        <details>
+          <summary>What if it does not suit my restaurant?<span class="ic" aria-hidden="true"></span></summary>
+          <p class="ans">Try it for 14 days with the full product and no card. If it does not fit, stop â€” and take your menu, orders and reports with you as a file.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FINAL CTA ============ -->
+  <section class="band">
+    <div class="wrap cta reveal">
+      <h2>Put the whole restaurant on one screen.</h2>
+      <p>Set up your menu and print the codes this afternoon. Take your first QR order tonight.</p>
+      <div class="cta-actions">
+        <a class="btn btn--onink js-signup" href="/#/auth">
+          Start free
+          <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <a class="btn btn--outline-light" href="/#/home">Book a demo</a>
+      </div>
+    </div>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="wrap foot">
+      <div class="foot-grid">
+        <div>
+          <span class="brand">
+            <svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 3v7a3 3 0 0 0 3 3v8"/><path d="M7 3v6"/><path d="M10 3v6"/>
+              <path d="M17.5 3c-1.4 1.6-2 3.6-2 5.5 0 1.6.7 2.6 2 3v9"/>
+            </svg>
+            RestaurantOS
+          </span>
+          <p class="foot-about">Orders, menu, tables, billing and staff in one place. Built for restaurants in India.</p>
+        </div>
+        <div>
+          <h3>Product</h3>
+          <ul>
+            <li><a href="#product">What it does</a></li>
+            <li><a href="#how">How it works</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="/docs/">Documentation</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Get started</h3>
+          <ul>
+            <li><a class="js-signup" href="/#/auth">Start free</a></li>
+            <li><a class="js-signup" href="/#/auth">Sign in</a></li>
+            <li><a href="/#/home">Book a demo</a></li>
+            <li><a href="/m/dimsum-box">See a live menu</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Company</h3>
+          <ul>
+            <li><a href="/#/privacy">Privacy</a></li>
+            <li><a href="/#/terms">Terms</a></li>
+            <li><a href="/docs/pdf/RestaurantOS-Product-Overview.pdf">Product overview (PDF)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-base">
+        <span>Â© 2026 RestaurantOS Â· restrauntos.shop</span>
+        <span>Made for the counter, the kitchen and the floor.</span>
+      </div>
+    </footer>
+  </section>
+
+</main>
+
+<script src="/landing/landing.js" defer></script>
+</body>
+</html>

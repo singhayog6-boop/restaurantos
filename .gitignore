@@ -1,0 +1,19 @@
+node_modules/
+build/
+dist/
+dist-client/
+dist-superadmin/
+android/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Runtime data
+data/
+.env
+*.tmp
+
+# Packaged desktop builds
+.exe-build/
