@@ -1,34 +1,34 @@
-# 🍽️ RestaurantOS
+# RestaurantOS
 
-**Free, open-source, SaaS-style restaurant management platform** — built for real restaurant workflows.
+Open-source, SaaS-style restaurant management platform for POS, QR ordering, kitchen operations, billing, and admin control.
 
-Built by **Aayog Singh**.
+Built by **Aayog Singh**. Licensed under **MIT** (commercial use allowed).
 
-> Run it for your own restaurant, customize it, self-host it, or use it commercially. MIT licensed.
+## Screenshots
 
-## ✨ What you get
+### Landing
+![Landing page](docs/screenshots/landing.png)
 
-- 🏠 **SaaS-style flow** — landing, signup/login, onboarding, workspace
-- 📊 **Owner dashboard** — sales, orders, menu, staff, inventory, settings
-- 🧾 **POS + billing/receipts** — fast order billing
-- 👨‍🍳 **Kitchen Display (KDS)** — live kitchen tickets
-- 📱 **QR Menu** — customers scan and order
-- 📦 **Inventory** — stock tracking + auto stock deduction on order placement
-- 👥 **Staff & roles** — basic role-based access
-- 🛡️ **Super Admin panel** — platform/admin controls
-- 📄 **Terms / Privacy / FAQ** pages
+### Dashboard
+![Dashboard](docs/screenshots/dashboard.png)
 
-## 📸 Screenshots
+### POS
+![POS](docs/screenshots/pos.png)
 
-| Landing | Dashboard |
-|---|---|
-| ![Landing](docs/screenshots/landing.png) | ![Dashboard](docs/screenshots/dashboard.png) |
+### QR Menu
+![QR Menu](docs/screenshots/qr-menu.png)
 
-| POS | QR Menu |
-|---|---|
-| ![POS](docs/screenshots/pos.png) | ![QR Menu](docs/screenshots/qr-menu.png) |
+## Features
 
-## 🚀 Quick start (local)
+- **SaaS flow:** landing, signup/login, onboarding, workspace
+- **Operations:** dashboard, POS, orders, KDS, tables
+- **QR menu:** customer menu/order flow via QR/link
+- **Billing:** receipts and order records
+- **Inventory:** stock tracking with auto-deduction on order placement
+- **Admin:** super admin panel, roles/staff basics
+- **Legal pages:** Terms, Privacy, FAQ
+
+## Quick Start (Local)
 
 ```bash
 npm install
@@ -36,9 +36,12 @@ cp .env.example .env
 ```
 
 Set in `.env`:
-- `JWT_SECRET` (32+ chars)
-- `WEBHOOK_SECRET` (32+ chars, different)
-- `SUPER_ADMIN_BOOTSTRAP_PASSWORD` (16+ chars)
+
+```env
+JWT_SECRET=replace_with_a_long_random_secret_at_least_32_chars
+WEBHOOK_SECRET=replace_with_a_different_long_random_secret_32_chars
+SUPER_ADMIN_BOOTSTRAP_PASSWORD=replace_with_a_strong_admin_password_16_chars
+```
 
 Run:
 
@@ -46,54 +49,55 @@ Run:
 npm run dev
 ```
 
-Open: http://localhost:3000
+Open http://localhost:3000
 
-## 🔑 Demo / sample accounts
+## Demo Accounts
 
-### Super Admin
+**Super Admin**
 - Email: `admin@restaurantos.platform`
-- Password: the value you set in `SUPER_ADMIN_BOOTSTRAP_PASSWORD`
+- Password: your `SUPER_ADMIN_BOOTSTRAP_PASSWORD`
 
-### Demo Restaurant Owner
-1. Open the app → **Sign up**
-2. Create your owner account
-3. Complete setup (workspace is created free)
-4. Start using POS / Menu / Tables / QR / KDS / Billing
+**Restaurant Owner (demo)**
+- Sign up from the app
+- Complete setup
+- Start using POS/Menu/Tables/QR/KDS/Billing
 
-> No real customer data is included in this repo. Use your own test/demo data.
+No real customer data is included in this repository.
 
-## 🌐 QR Menu + Deployment (important)
+## QR Menu & Deployment
 
-QR menu works for customers when the app is reachable on a public URL.
+QR menu works for customers when the app is hosted on a reachable public URL.
 
-- **Local desktop/PC:** great for owner/counter use. QR may work only on the same device/LAN.
-- **Public customer QR:** deploy on a VPS/server/domain (or expose a public URL).
+- **Local/LAN:** suitable for owner/counter testing; customer QR works only on the same network.
+- **Public use:** deploy to a VPS/server with a domain and HTTPS.
 
-### Simple VPS deployment
+Example:
+
 ```bash
 npm run build
 npm run start
 ```
-Set production `.env` (`NODE_ENV=production`, strong secrets, `DATA_DIR`) and put behind Nginx/Caddy + HTTPS.
 
-## 🖥️ Desktop app (optional)
+Use Nginx/Caddy + HTTPS. Keep `.env` and `data/` private.
+
+## Desktop Build (Optional)
 
 ```bash
 npm run build:desktop
 ```
+
 Output: `.exe-build/RestaurantOS Client.exe`
 
-## 💼 Commercial use
+## Commercial Use
 
-**Yes — commercial use is allowed** under the MIT License. You can use, modify, self-host, sell services around, or deploy it for a restaurant/business. Please keep the license/copyright notice.
+Commercial use is allowed under the MIT License. You can use, modify, self-host, and deploy it for business use. Keep the copyright/license notice.
 
-## 🛠️ What can be improved next
+## Roadmap / Improvements
 
-- Full recipe/BOM-based inventory deduction (exact ingredient quantities per dish)
-- Automated end-to-end UI tests (Playwright flows)
-- CI workflow (GitHub Actions) — add with a token that has `workflow` scope
-- Production hardening for your deployment (HTTPS, backups, monitoring, secrets rotation)
-- Multi-restaurant/cloud hosting polish
+- Recipe/BOM-based inventory deduction (exact ingredient quantities)
+- End-to-end Playwright UI test suite
+- GitHub Actions CI workflow
+- Production hardening (backups, monitoring, secret rotation)
 
 ## License
 
