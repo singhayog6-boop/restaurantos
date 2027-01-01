@@ -6,17 +6,13 @@ Built by **Aayog Singh**. Licensed under **MIT** (commercial use allowed).
 
 ## Screenshots
 
-### Landing
-![Landing page](docs/screenshots/landing.png)
+| Landing | Dashboard |
+|---|---|
+| <img src="docs/screenshots/landing.png" alt="Landing" width="420" /> | <img src="docs/screenshots/dashboard.png" alt="Dashboard" width="420" /> |
 
-### Dashboard
-![Dashboard](docs/screenshots/dashboard.png)
-
-### POS
-![POS](docs/screenshots/pos.png)
-
-### QR Menu
-![QR Menu](docs/screenshots/qr-menu.png)
+| POS | QR Menu |
+|---|---|
+| <img src="docs/screenshots/pos.png" alt="POS" width="420" /> | <img src="docs/screenshots/qr-menu.png" alt="QR Menu" width="260" /> |
 
 ## Features
 
