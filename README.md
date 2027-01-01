@@ -1,22 +1,34 @@
-# RestaurantOS (Open Source, SaaS-style)
+# 🍽️ RestaurantOS
 
-Free, open-source restaurant management platform (SaaS-style) — POS, QR menu, kitchen display, orders, billing/receipts, inventory, staff, and admin panel.
+**Free, open-source, SaaS-style restaurant management platform** — built for real restaurant workflows.
 
 Built by **Aayog Singh**.
 
-## What’s included
+> Run it for your own restaurant, customize it, self-host it, or use it commercially. MIT licensed.
 
-- Landing + signup/login + onboarding (SaaS-style flow)
-- Owner dashboard / management workspace
-- POS billing, orders, KDS
-- QR menu for customers
-- Bills/receipts/invoice records
-- Inventory (with auto stock deduction on order placement)
-- Staff/roles basics
-- Super Admin panel (platform mode)
-- Terms / Privacy / FAQ pages
+## ✨ What you get
 
-## Quick start (local)
+- 🏠 **SaaS-style flow** — landing, signup/login, onboarding, workspace
+- 📊 **Owner dashboard** — sales, orders, menu, staff, inventory, settings
+- 🧾 **POS + billing/receipts** — fast order billing
+- 👨‍🍳 **Kitchen Display (KDS)** — live kitchen tickets
+- 📱 **QR Menu** — customers scan and order
+- 📦 **Inventory** — stock tracking + auto stock deduction on order placement
+- 👥 **Staff & roles** — basic role-based access
+- 🛡️ **Super Admin panel** — platform/admin controls
+- 📄 **Terms / Privacy / FAQ** pages
+
+## 📸 Screenshots
+
+| Landing | Dashboard |
+|---|---|
+| ![Landing](docs/screenshots/landing.png) | ![Dashboard](docs/screenshots/dashboard.png) |
+
+| POS | QR Menu |
+|---|---|
+| ![POS](docs/screenshots/pos.png) | ![QR Menu](docs/screenshots/qr-menu.png) |
+
+## 🚀 Quick start (local)
 
 ```bash
 npm install
@@ -36,43 +48,53 @@ npm run dev
 
 Open: http://localhost:3000
 
-## Sample accounts (after you start)
+## 🔑 Demo / sample accounts
 
 ### Super Admin
 - Email: `admin@restaurantos.platform`
 - Password: the value you set in `SUPER_ADMIN_BOOTSTRAP_PASSWORD`
 
-### Demo Restaurant Owner (create in 30 sec)
-1. Open app → Sign up
-2. Create owner account
-3. Complete setup / workspace gets created (free)
-4. Use dashboard (POS, menu, tables, QR, KDS, billing)
+### Demo Restaurant Owner
+1. Open the app → **Sign up**
+2. Create your owner account
+3. Complete setup (workspace is created free)
+4. Start using POS / Menu / Tables / QR / KDS / Billing
 
-(You can also create your own test data. No real customer data is included in this repo.)
+> No real customer data is included in this repo. Use your own test/demo data.
 
-## QR menu note (important)
+## 🌐 QR Menu + Deployment (important)
 
-QR menu works for customers when the app is reachable on a public URL/server.
-- Local desktop/local PC: good for owner/counter; QR may work only on same LAN.
-- Public customer QR: deploy on VPS/server/domain (or expose a public URL).
+QR menu works for customers when the app is reachable on a public URL.
 
-## Deployment (simple VPS)
+- **Local desktop/PC:** great for owner/counter use. QR may work only on the same device/LAN.
+- **Public customer QR:** deploy on a VPS/server/domain (or expose a public URL).
 
-1. Build: `npm run build`
-2. Set production `.env` (`NODE_ENV=production`, strong secrets, `DATA_DIR`)
-3. Start: `npm run start`
-4. Put behind Nginx/Caddy + HTTPS domain.
+### Simple VPS deployment
+```bash
+npm run build
+npm run start
+```
+Set production `.env` (`NODE_ENV=production`, strong secrets, `DATA_DIR`) and put behind Nginx/Caddy + HTTPS.
 
-(Use your own server/VPS. Keep `.env` and `data/` private.)
-
-## Desktop app (optional)
+## 🖥️ Desktop app (optional)
 
 ```bash
 npm run build:desktop
 ```
+Output: `.exe-build/RestaurantOS Client.exe`
 
-Output: `.exe-build/RestaurantOS Client.exe` (local desktop mode).
+## 💼 Commercial use
+
+**Yes — commercial use is allowed** under the MIT License. You can use, modify, self-host, sell services around, or deploy it for a restaurant/business. Please keep the license/copyright notice.
+
+## 🛠️ What can be improved next
+
+- Full recipe/BOM-based inventory deduction (exact ingredient quantities per dish)
+- Automated end-to-end UI tests (Playwright flows)
+- CI workflow (GitHub Actions) — add with a token that has `workflow` scope
+- Production hardening for your deployment (HTTPS, backups, monitoring, secrets rotation)
+- Multi-restaurant/cloud hosting polish
 
 ## License
 
-MIT © 2026 Aayog Singh.
+MIT © 2026 Aayog Singh
